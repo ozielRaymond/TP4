@@ -67,6 +67,17 @@
        <attribute name="title">
         <string>Corp 1</string>
        </attribute>
+       <widget class="QWidget" name="verticalLayoutWidget">
+        <property name="geometry">
+         <rect>
+          <x>0</x>
+          <y>0</y>
+          <width>961</width>
+          <height>581</height>
+         </rect>
+        </property>
+        <layout class="QVBoxLayout" name="verticalLayoutTab1"/>
+       </widget>
       </widget>
       <widget class="QWidget" name="tab_corp_2">
        <attribute name="title">
