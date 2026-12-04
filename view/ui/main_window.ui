@@ -7,32 +7,14 @@
     <x>0</x>
     <y>0</y>
     <width>1031</width>
-    <height>779</height>
+    <height>780</height>
    </rect>
-  </property>
-  <property name="sizePolicy">
-   <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-    <horstretch>0</horstretch>
-    <verstretch>0</verstretch>
-   </sizepolicy>
-  </property>
-  <property name="maximumSize">
-   <size>
-    <width>16777215</width>
-    <height>16777215</height>
-   </size>
   </property>
   <property name="windowTitle">
    <string>Graphe Editor</string>
   </property>
   <widget class="QWidget" name="centralwidget">
-   <property name="sizePolicy">
-    <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-     <horstretch>1</horstretch>
-     <verstretch>1</verstretch>
-    </sizepolicy>
-   </property>
-   <layout class="QVBoxLayout" name="verticalLayout_2" stretch="1,0,0">
+   <layout class="QVBoxLayout" name="centralLayout">
     <property name="leftMargin">
      <number>20</number>
     </property>
@@ -45,13 +27,6 @@
     <property name="bottomMargin">
      <number>20</number>
     </property>
-    <item>
-     <layout class="QHBoxLayout" name="horizontalLayout" stretch="1">
-      <item>
-       <layout class="QVBoxLayout" name="problemLayout"/>
-      </item>
-     </layout>
-    </item>
     <item>
      <layout class="QHBoxLayout" name="horizontalLayout_2">
       <item>
@@ -79,6 +54,12 @@
     </item>
     <item>
      <widget class="QTabWidget" name="tabWidget">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+        <horstretch>0</horstretch>
+        <verstretch>1</verstretch>
+       </sizepolicy>
+      </property>
       <property name="currentIndex">
        <number>0</number>
       </property>
