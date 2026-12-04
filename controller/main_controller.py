@@ -12,5 +12,9 @@ class MainController :
         self.__model = model
         self.__canvas = canvas
 
+        self.__canvas.signaltest.connect(self.appliquer_force)
+
+
+
     def appliquer_force(self,ball_body, ball2_body, pos1, pos2, distance, direction):
-        self.__model.appliquer_force(ball_body, ball2_body, pos1, pos2, distance, direction)
+        return self.__model.appliquer_force(ball_body, ball2_body, pos1, pos2, distance, direction)

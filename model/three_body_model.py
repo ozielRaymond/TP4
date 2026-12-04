@@ -44,3 +44,5 @@ class ThreeBodyModel(QObject):
         ball2_body.apply_force_at_world_point((-force.x, -force.y), point2)
 
         print(f"force = {force_resultat}")
+
+
