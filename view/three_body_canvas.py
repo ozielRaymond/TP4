@@ -1,17 +1,17 @@
 from typing import TYPE_CHECKING
-from model.three_body_model import ThreeBodyModel
-from PyQt6.QtWidgets import QWidget
+
 import pymunk
-from pymunk import Vec2d
-from PyQt6.QtWidgets import QApplication, QWidget
-from PyQt6.QtGui import QPainter, QBrush
+
+from PyQt6.QtWidgets import QWidget
+from PyQt6.QtGui import QPainter
 from PyQt6.QtCore import QTimer, Qt, QPointF
 import math
 
 if TYPE_CHECKING:
     from controller.main_controller import MainController  # uniquement pour
 
-#class ThreeBodyCanvas:
+
+# class ThreeBodyCanvas:
 #    __cached_three_body_problem : ThreeBodyModel | None
 #
 #    def __init__(self):
@@ -39,11 +39,11 @@ class ThreeBodyCanvas(QWidget):
         super().__init__()
         if TYPE_CHECKING:
             self.__controller: MainController | None = None
-        #
-        #
+            #
+            #
             self.__cached_three_body_problem = None
 
-        self.W, self.H = 600, 400
+        self.W, self.H = 1000, 400
         self.setFixedSize(self.W, self.H)
 
         self.timer = QTimer()
@@ -53,32 +53,32 @@ class ThreeBodyCanvas(QWidget):
         self.init_simulation()
 
     def set_controller(self, controller):
-        self.__controller=controller
+        self.__controller = controller
 
     def init_simulation(self):
         # Espace
         self.space = pymunk.Space()
-        #self.space.gravity = (0, -900)
-        #self.space.damping=0.6
+        # self.space.gravity = (0, -900)
+        # self.space.damping=0.6
 
         # --- SOL -------------------------------------------------
         # Segment statique de (0, 50) à (600, 50)
         ground_y = 5
 
-        #le static_body évite de créer un corps dynamique pour le sol, il est fixe
+        # le static_body évite de créer un corps dynamique pour le sol, il est fixe
         ground_shape = pymunk.Segment(self.space.static_body,
-                                (0, ground_y),
-                                (600, ground_y),
-                                2)
+                                      (0, ground_y),
+                                      (600, ground_y),
+                                      2)
         ground_shape.elasticity = 0.8
         ground_shape.friction = 0.8
         self.space.add(ground_shape)
 
-        #mur
-        mur_droite = 595
+        # mur
+        mur_droite = 995
         mur_gauche = 5
 
-        mur_droite_shape = pymunk.Segment(self.space.static_body,(mur_droite,5),(mur_droite,1000),2)
+        mur_droite_shape = pymunk.Segment(self.space.static_body, (mur_droite, 5), (mur_droite, 1000), 2)
         mur_droite_shape.elasticity = 0.8
         mur_droite_shape.friction = 0.8
         self.space.add(mur_droite_shape)
@@ -88,15 +88,14 @@ class ThreeBodyCanvas(QWidget):
         mur_gauche_shape.friction = 0.8
         self.space.add(mur_gauche_shape)
 
-        #plafond
+        # plafond
 
         plafond_y = 400
 
-        plafond_shape = pymunk.Segment(self.space.static_body,(0, plafond_y),(600, plafond_y),2)
+        plafond_shape = pymunk.Segment(self.space.static_body, (0, plafond_y), (600, plafond_y), 2)
         plafond_shape.elasticity = 0.8
         plafond_shape.friction = 0.8
         self.space.add(plafond_shape)
-
 
         # --- BOULE -----------------------------------------------
         mass = 5000
@@ -108,7 +107,7 @@ class ThreeBodyCanvas(QWidget):
         ball_shape = pymunk.Circle(self.ball_body, self.ball_radius)
         ball_shape.elasticity = 1.05
         ball_shape.friction = 1
-        #self.ball_body.apply_impulse_at_local_point((1000,100),(0,15))
+        # self.ball_body.apply_impulse_at_local_point((1000,100),(0,15))
 
         self.space.add(self.ball_body, ball_shape)
 
@@ -124,10 +123,7 @@ class ThreeBodyCanvas(QWidget):
         ball2_shape.friction = 1
         self.ball2_body.apply_impulse_at_local_point((-1000, -100), (0, -15))
 
-
         self.space.add(self.ball2_body, ball2_shape)
-
-
 
     def update_simulation(self):
         dt = 1 / 60
@@ -137,7 +133,7 @@ class ThreeBodyCanvas(QWidget):
 
     def paintEvent(self, event):
         painter = QPainter(self)
-        #Améliore l'affichage des diagonales trop pixelisées
+        # Améliore l'affichage des diagonales trop pixelisées
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
 
         # Repère pymunk : origine en bas à gauche, Y vers le haut
@@ -148,18 +144,17 @@ class ThreeBodyCanvas(QWidget):
         painter.setBrush(Qt.GlobalColor.gray)
         painter.drawRect(0, 0, self.W, 5)
 
-        #dessiner plafond<
+        # dessiner plafond<
         painter.setBrush(Qt.GlobalColor.gray)
         painter.drawRect(0, 398, 595, 450)
 
-        #dessiner mur droite
+        # dessiner mur droite
         painter.setBrush(Qt.GlobalColor.gray)
-        painter.drawRect(595, 5, 1000, 600)
+        painter.drawRect(995, 5, 1000, 600)
 
-        #dessiner mur gauche
+        # dessiner mur gauche
         painter.setBrush(Qt.GlobalColor.gray)
         painter.drawRect(0, 0, 5, 1000)
-
 
         # --- Dessine la balle ---
         center = QPointF(self.ball_body.position.x, self.ball_body.position.y)
@@ -175,22 +170,20 @@ class ThreeBodyCanvas(QWidget):
         self.draw_radius(painter, self.ball_body.angle, center, self.ball_radius)
         self.draw_radius(painter, self.ball2_body.angle, center2, self.ball2_radius)
 
-
-
     def draw_radius(self, painter, angle, center: QPointF, radius):
-        #painter.save sauvegarde la position et la rotation actuelles du peintre.
+        # painter.save sauvegarde la position et la rotation actuelles du peintre.
         painter.save()
         painter.setPen(Qt.GlobalColor.white)
-        #Autre approche ici on va deplacer le painter et l'orienter
+        # Autre approche ici on va deplacer le painter et l'orienter
         painter.translate(center)
         painter.rotate(math.degrees(angle))
-        #On dessine dans le nouveau repère
-        painter.drawLine(0,0,int(radius * 0.8),0)
+        # On dessine dans le nouveau repère
+        painter.drawLine(0, 0, int(radius * 0.8), 0)
 
-        #painter.restore remet le peintre dans son état initial.
+        # painter.restore remet le peintre dans son état initial.
         painter.restore()
 
-    #dans le modèle ?
+    # dans le modèle ?
     def force(self):
         pos1 = self.ball_body.position
         pos2 = self.ball2_body.position
@@ -199,35 +192,11 @@ class ThreeBodyCanvas(QWidget):
 
         distance_influence = 200
 
-        intensite = 50000000
-
         if distance < 1:
-           return
-
+            return
 
         if distance <= distance_influence:
-
-            #if distance < distance_influence/2:
-
-                #intensite = intensite*2
-
-            force_resultat = intensite / (distance**2)
-
-            force = direction.normalized() * force_resultat
-
-            point1 = (pos1.x, pos1.y)
-            point2 = (pos2.x, pos2.y)
-
-            #attraction
-            self.ball_body.apply_force_at_world_point((force.x, force.y), point1)
-            self.ball2_body.apply_force_at_world_point((-force.x, -force.y), point2)
-
-            #repultion
-            #self.ball_body.apply_force_at_world_point((-force.x, -force.y), point1)
-            #self.ball2_body.apply_force_at_world_point((force.x, force.y), point2)
-
-
-            print(f"force = {force_resultat}")
+            self.__controller.appliquer_force(self.ball_body, self.ball2_body, pos1, pos2, distance, direction)
 
         if distance > distance_influence:
             print("force = 0")

@@ -22,6 +22,7 @@ class PyMunkBasicWidget(QWidget):
 
         self.init_simulation()
 
+    #View
     def init_simulation(self):
         # Espace
         self.space = pymunk.Space()
@@ -95,13 +96,14 @@ class PyMunkBasicWidget(QWidget):
         self.space.add(self.ball2_body, ball2_shape)
 
 
-
+    #View
     def update_simulation(self):
         dt = 1 / 60
         self.force()
         self.space.step(dt)
         self.update()
 
+    #View
     def paintEvent(self, event):
         painter = QPainter(self)
         #Améliore l'affichage des diagonales trop pixelisées
@@ -143,7 +145,7 @@ class PyMunkBasicWidget(QWidget):
         self.draw_radius(painter, self.ball2_body.angle, center2, self.ball2_radius)
 
 
-
+    #View
     def draw_radius(self, painter, angle, center: QPointF, radius):
         #painter.save sauvegarde la position et la rotation actuelles du peintre.
         painter.save()
@@ -157,7 +159,7 @@ class PyMunkBasicWidget(QWidget):
         #painter.restore remet le peintre dans son état initial.
         painter.restore()
 
-    #dans le modèle ?
+    #Model
     def force(self):
         pos1 = self.ball_body.position
         pos2 = self.ball2_body.position
@@ -168,8 +170,7 @@ class PyMunkBasicWidget(QWidget):
 
         intensite = 50000000
 
-        if distance < 1:
-           return
+
 
 
         if distance <= distance_influence:

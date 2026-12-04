@@ -11,3 +11,6 @@ class MainController :
         self.__view = view
         self.__model = model
         self.__canvas = canvas
+
+    def appliquer_force(self,ball_body, ball2_body, pos1, pos2, distance, direction):
+        self.__model.appliquer_force(ball_body, ball2_body, pos1, pos2, distance, direction)
