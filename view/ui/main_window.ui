@@ -10,11 +10,14 @@
     <height>780</height>
    </rect>
   </property>
+
   <property name="windowTitle">
    <string>Graphe Editor</string>
   </property>
+
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="centralLayout">
+
     <property name="leftMargin">
      <number>20</number>
     </property>
@@ -27,8 +30,11 @@
     <property name="bottomMargin">
      <number>20</number>
     </property>
+
+    <!-- Boutons principaux -->
     <item>
      <layout class="QHBoxLayout" name="horizontalLayout_2">
+
       <item>
        <widget class="QPushButton" name="pushButton_2">
         <property name="text">
@@ -36,6 +42,7 @@
         </property>
        </widget>
       </item>
+
       <item>
        <widget class="QPushButton" name="pushButton_3">
         <property name="text">
@@ -43,6 +50,7 @@
         </property>
        </widget>
       </item>
+
       <item>
        <widget class="QPushButton" name="pushButton">
         <property name="text">
@@ -50,49 +58,100 @@
         </property>
        </widget>
       </item>
+
      </layout>
     </item>
+
+    <!-- Onglets -->
     <item>
      <widget class="QTabWidget" name="tabWidget">
+
       <property name="sizePolicy">
        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
         <horstretch>0</horstretch>
         <verstretch>1</verstretch>
        </sizepolicy>
       </property>
+
       <property name="currentIndex">
        <number>0</number>
       </property>
+
+      <!-- TAB 1 -->
       <widget class="QWidget" name="tab_corp_1">
        <attribute name="title">
         <string>Corp 1</string>
        </attribute>
-       <widget class="QWidget" name="verticalLayoutWidget">
-        <property name="geometry">
-         <rect>
-          <x>0</x>
-          <y>0</y>
-          <width>961</width>
-          <height>581</height>
-         </rect>
+
+       <layout class="QVBoxLayout" name="verticalLayoutTab1">
+        <property name="leftMargin">
+         <number>0</number>
         </property>
-        <layout class="QVBoxLayout" name="verticalLayoutTab1"/>
-       </widget>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+       </layout>
+
       </widget>
+
+      <!-- TAB 2 -->
       <widget class="QWidget" name="tab_corp_2">
        <attribute name="title">
         <string>Corp 2</string>
        </attribute>
+
+       <layout class="QVBoxLayout" name="verticalLayoutTab2">
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+       </layout>
+
       </widget>
+
+      <!-- TAB 3 -->
       <widget class="QWidget" name="tab_corp_3">
        <attribute name="title">
         <string>Corp 3</string>
        </attribute>
+
+       <layout class="QVBoxLayout" name="verticalLayoutTab3">
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+       </layout>
+
       </widget>
+
      </widget>
     </item>
+
    </layout>
   </widget>
+
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">
     <rect>
@@ -103,8 +162,11 @@
     </rect>
    </property>
   </widget>
+
   <widget class="QStatusBar" name="statusbar"/>
+
  </widget>
+
  <resources/>
  <connections/>
 </ui>

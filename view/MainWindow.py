@@ -1,10 +1,10 @@
-from PyQt6.QtWidgets import QPushButton, QMainWindow, QVBoxLayout, QSpinBox, QProgressBar, QComboBox, QLineEdit, \
-    QWidget, QHBoxLayout
-from PyQt6.uic import loadUi
 from typing import TYPE_CHECKING
-from view import three_body_canvas
-from view.three_body_canvas import ThreeBodyCanvas
+
+from PyQt6.QtWidgets import QMainWindow, QVBoxLayout, QWidget
+from PyQt6.uic import loadUi
+
 from view.MPLCanvasCorp import MPLCanvasCorp
+from view.three_body_canvas import ThreeBodyCanvas
 
 if TYPE_CHECKING:
     from controller.main_controller import MainController  # uniquement pour
@@ -22,12 +22,9 @@ class MainWindow(QMainWindow):
         simulation = ThreeBodyCanvas()
         self.centralLayout.insertWidget(0, simulation)
 
-        canvasCorp1 = MPLCanvasCorp()
+        canvas_corp1 = MPLCanvasCorp()
 
-        self.verticalLayoutTab1.addWidget(canvasCorp1)
-
-
-
+        self.verticalLayoutTab1.addWidget(canvas_corp1)
 
         self.resize(1000,800)
 
