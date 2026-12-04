@@ -30,7 +30,7 @@ class PyMunkBasicWidget(QWidget):
 
         # --- SOL -------------------------------------------------
         # Segment statique de (0, 50) à (600, 50)
-        ground_y = 50
+        ground_y = 5
 
         #le static_body évite de créer un corps dynamique pour le sol, il est fixe
         ground_shape = pymunk.Segment(self.space.static_body,
@@ -67,7 +67,7 @@ class PyMunkBasicWidget(QWidget):
 
         # --- BOULE -----------------------------------------------
         mass = 5
-        self.ball_radius = 20
+        self.ball_radius = 30
         # L'objet physique de la balle est créé avec un corps dynamique et une forme circulaire
         self.ball_body = pymunk.Body(mass, pymunk.moment_for_circle(mass, 0, self.ball_radius))
         self.ball_body.position = (50, 225)
@@ -80,16 +80,16 @@ class PyMunkBasicWidget(QWidget):
         self.space.add(self.ball_body, ball_shape)
 
         # --- BOULE 2-----------------------------------------------
-        mass = 5
+        mass = 50
 
         self.ball2_radius = 20
         self.ball2_body = pymunk.Body(mass, pymunk.moment_for_circle(mass, 0, self.ball2_radius))
-        self.ball2_body.position = (550, 225)
+        self.ball2_body.position = (550, 100)
 
         ball2_shape = pymunk.Circle(self.ball2_body, self.ball2_radius)
         ball2_shape.elasticity = 1.05
         ball2_shape.friction = 1
-        self.ball2_body.apply_impulse_at_local_point((-1000, -100), (0, -15))
+        self.ball2_body.apply_impulse_at_local_point((-5000, -100), (0, -15))
 
 
         self.space.add(self.ball2_body, ball2_shape)
@@ -98,6 +98,7 @@ class PyMunkBasicWidget(QWidget):
 
     def update_simulation(self):
         dt = 1 / 60
+        self.force()
         self.space.step(dt)
         self.update()
 
@@ -112,7 +113,7 @@ class PyMunkBasicWidget(QWidget):
 
         # --- Dessine le sol ---
         painter.setBrush(Qt.GlobalColor.gray)
-        painter.drawRect(0, 0, self.W, 50)
+        painter.drawRect(0, 0, self.W, 5)
 
         #dessiner plafond<
         painter.setBrush(Qt.GlobalColor.gray)
@@ -155,6 +156,46 @@ class PyMunkBasicWidget(QWidget):
 
         #painter.restore remet le peintre dans son état initial.
         painter.restore()
+
+    #dans le modèle ?
+    def force(self):
+        pos1 = self.ball_body.position
+        pos2 = self.ball2_body.position
+        direction = pos2 - pos1
+        distance = direction.length
+
+        distance_influence = 200
+
+        intensite = 50000000
+
+        if distance < 1:
+           return
+
+
+        if distance <= distance_influence:
+
+           force_resultat = intensite / (distance**2)
+
+           force = direction.normalized() * force_resultat
+
+           point1 = (pos1.x, pos1.y)
+           point2 = (pos2.x, pos2.y)
+
+            #attraction
+           self.ball_body.apply_force_at_world_point((force.x, force.y), point1)
+           self.ball2_body.apply_force_at_world_point((-force.x, -force.y), point2)
+
+            #repultion
+           #self.ball_body.apply_force_at_world_point((-force.x, -force.y), point1)
+           #self.ball2_body.apply_force_at_world_point((force.x, force.y), point2)
+
+
+           print(f"force =  {force_resultat}")
+
+        if distance > distance_influence:
+            print("force = 0")
+
+
 
 
 def qt_exception_hook(exctype, value, tb):
