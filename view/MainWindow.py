@@ -15,16 +15,23 @@ class MainWindow(QMainWindow):
     tab_corp_2 : QWidget
     tab_corp_3 : QWidget
     verticalLayoutTab1 : QVBoxLayout
+    verticalLayoutTab2 : QVBoxLayout
+    verticalLayoutTab3 : QVBoxLayout
 
     def __init__(self):
         super().__init__()
         loadUi("view/ui/main_window.ui", self)
         simulation = ThreeBodyCanvas()
+
         self.centralLayout.insertWidget(0, simulation)
 
         canvas_corp1 = MPLCanvasCorp()
+        canvas_corp2 = MPLCanvasCorp()
+        canvas_corp3 = MPLCanvasCorp()
 
         self.verticalLayoutTab1.addWidget(canvas_corp1)
+        self.verticalLayoutTab2.addWidget(canvas_corp2)
+        self.verticalLayoutTab3.addWidget(canvas_corp3)
 
         self.resize(1000,800)
 
