@@ -32,7 +32,7 @@
      <verstretch>1</verstretch>
     </sizepolicy>
    </property>
-   <layout class="QVBoxLayout" name="verticalLayout_2" stretch="1">
+   <layout class="QVBoxLayout" name="verticalLayout_2" stretch="1,0,0">
     <property name="leftMargin">
      <number>20</number>
     </property>
@@ -51,6 +51,53 @@
        <layout class="QVBoxLayout" name="problemLayout"/>
       </item>
      </layout>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="horizontalLayout_2">
+      <item>
+       <widget class="QPushButton" name="pushButton_2">
+        <property name="text">
+         <string>Start</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="pushButton_3">
+        <property name="text">
+         <string>Stop</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="pushButton">
+        <property name="text">
+         <string>Pause</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QTabWidget" name="tabWidget">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="tab_corp_1">
+       <attribute name="title">
+        <string>Corp 1</string>
+       </attribute>
+      </widget>
+      <widget class="QWidget" name="tab_corp_2">
+       <attribute name="title">
+        <string>Corp 2</string>
+       </attribute>
+      </widget>
+      <widget class="QWidget" name="tab_corp_3">
+       <attribute name="title">
+        <string>Corp 3</string>
+       </attribute>
+      </widget>
+     </widget>
     </item>
    </layout>
   </widget>
