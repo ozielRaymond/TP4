@@ -59,10 +59,7 @@ class PyMunkBasicWidget(QWidget):
 
         plafond_y = 400
 
-        plafond_shape = pymunk.Segment(self.space.static_body,
-                                      (0, plafond_y),
-                                      (600, plafond_y),
-                                      2)
+        plafond_shape = pymunk.Segment(self.space.static_body,(0, plafond_y),(600, plafond_y),2)
         plafond_shape.elasticity = 0.8
         plafond_shape.friction = 0.8
         self.space.add(plafond_shape)
@@ -73,12 +70,12 @@ class PyMunkBasicWidget(QWidget):
         self.ball_radius = 20
         # L'objet physique de la balle est créé avec un corps dynamique et une forme circulaire
         self.ball_body = pymunk.Body(mass, pymunk.moment_for_circle(mass, 0, self.ball_radius))
-        self.ball_body.position = (50, 200)
+        self.ball_body.position = (50, 225)
         # L'objet forme de la balle est créé avec un cercle et associé au corps dynamique
         ball_shape = pymunk.Circle(self.ball_body, self.ball_radius)
-        ball_shape.elasticity = 0.8
-        ball_shape.friction =0.8
-        self.ball_body.apply_impulse_at_local_point((500,100),(50,200))
+        ball_shape.elasticity = 1.05
+        ball_shape.friction = 1
+        self.ball_body.apply_impulse_at_local_point((1000,100),(0,15))
 
         self.space.add(self.ball_body, ball_shape)
 
@@ -86,12 +83,13 @@ class PyMunkBasicWidget(QWidget):
         mass = 5
 
         self.ball2_radius = 20
-        self.ball2_body = pymunk.Body(mass, pymunk.moment_for_circle(mass, 0, self.ball_radius))
-        self.ball2_body.position = (300, 200)
+        self.ball2_body = pymunk.Body(mass, pymunk.moment_for_circle(mass, 0, self.ball2_radius))
+        self.ball2_body.position = (550, 225)
 
-        ball2_shape = pymunk.Circle(self.ball_body, self.ball_radius)
-        ball2_shape.elasticity = 0.8
-        ball2_shape.friction = 0.8
+        ball2_shape = pymunk.Circle(self.ball2_body, self.ball2_radius)
+        ball2_shape.elasticity = 1.05
+        ball2_shape.friction = 1
+        self.ball2_body.apply_impulse_at_local_point((-1000, -100), (0, -15))
 
 
         self.space.add(self.ball2_body, ball2_shape)
@@ -135,23 +133,29 @@ class PyMunkBasicWidget(QWidget):
         painter.drawEllipse(center, self.ball_radius, self.ball_radius)
 
         # --- Dessine la balle 2 ---
-        center = QPointF(self.ball2_body.position.x, self.ball2_body.position.y)
+        center2 = QPointF(self.ball2_body.position.x, self.ball2_body.position.y)
         painter.setBrush(Qt.GlobalColor.blue)
-        painter.drawEllipse(center, self.ball2_radius, self.ball2_radius)
+        painter.drawEllipse(center2, self.ball2_radius, self.ball2_radius)
 
         # --- Décoration rotation (ligne orientée) ---
-        self.draw_radius(painter, self.ball_body.angle, center)
-        self.draw_radius(painter, self.ball2_body.angle, center)
+        self.draw_radius(painter, self.ball_body.angle, center, self.ball_radius)
+        self.draw_radius(painter, self.ball2_body.angle, center2, self.ball2_radius)
 
 
 
-    def draw_radius(self, painter, angle, center: QPointF):
+    def draw_radius(self, painter, angle, center: QPointF, radius):
+        #painter.save sauvegarde la position et la rotation actuelles du peintre.
+        painter.save()
         painter.setPen(Qt.GlobalColor.white)
         #Autre approche ici on va deplacer le painter et l'orienter
         painter.translate(center)
         painter.rotate(math.degrees(angle))
         #On dessine dans le nouveau repère
-        painter.drawLine(0,0,int(self.ball_radius * 0.8),0)
+        painter.drawLine(0,0,int(radius * 0.8),0)
+
+        #painter.restore remet le peintre dans son état initial.
+        painter.restore()
+
 
 def qt_exception_hook(exctype, value, tb):
     traceback.print_exception(exctype, value, tb)
