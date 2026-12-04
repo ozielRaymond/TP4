@@ -45,12 +45,12 @@ class PyMunkBasicWidget(QWidget):
         mur_droite = 595
         mur_gauche = 5
 
-        mur_droite_shape = pymunk.Segment(self.space.static_body,(mur_droite,50),(mur_droite,1000),2)
+        mur_droite_shape = pymunk.Segment(self.space.static_body,(mur_droite,5),(mur_droite,1000),2)
         mur_droite_shape.elasticity = 0.8
         mur_droite_shape.friction = 0.8
         self.space.add(mur_droite_shape)
 
-        mur_gauche_shape = pymunk.Segment(self.space.static_body, (mur_gauche, 50), (mur_gauche, 1000), 2)
+        mur_gauche_shape = pymunk.Segment(self.space.static_body, (mur_gauche, 5), (mur_gauche, 1000), 2)
         mur_gauche_shape.elasticity = 0.8
         mur_gauche_shape.friction = 0.8
         self.space.add(mur_gauche_shape)
@@ -66,21 +66,21 @@ class PyMunkBasicWidget(QWidget):
 
 
         # --- BOULE -----------------------------------------------
-        mass = 5
-        self.ball_radius = 30
+        mass = 5000
+        self.ball_radius = 20
         # L'objet physique de la balle est créé avec un corps dynamique et une forme circulaire
         self.ball_body = pymunk.Body(mass, pymunk.moment_for_circle(mass, 0, self.ball_radius))
-        self.ball_body.position = (50, 225)
+        self.ball_body.position = (300, 225)
         # L'objet forme de la balle est créé avec un cercle et associé au corps dynamique
         ball_shape = pymunk.Circle(self.ball_body, self.ball_radius)
         ball_shape.elasticity = 1.05
         ball_shape.friction = 1
-        self.ball_body.apply_impulse_at_local_point((1000,100),(0,15))
+        #self.ball_body.apply_impulse_at_local_point((1000,100),(0,15))
 
         self.space.add(self.ball_body, ball_shape)
 
         # --- BOULE 2-----------------------------------------------
-        mass = 50
+        mass = 5
 
         self.ball2_radius = 20
         self.ball2_body = pymunk.Body(mass, pymunk.moment_for_circle(mass, 0, self.ball2_radius))
@@ -89,7 +89,7 @@ class PyMunkBasicWidget(QWidget):
         ball2_shape = pymunk.Circle(self.ball2_body, self.ball2_radius)
         ball2_shape.elasticity = 1.05
         ball2_shape.friction = 1
-        self.ball2_body.apply_impulse_at_local_point((-5000, -100), (0, -15))
+        self.ball2_body.apply_impulse_at_local_point((-1000, -100), (0, -15))
 
 
         self.space.add(self.ball2_body, ball2_shape)
@@ -121,7 +121,7 @@ class PyMunkBasicWidget(QWidget):
 
         #dessiner mur droite
         painter.setBrush(Qt.GlobalColor.gray)
-        painter.drawRect(595, 50, 1000, 600)
+        painter.drawRect(595, 5, 1000, 600)
 
         #dessiner mur gauche
         painter.setBrush(Qt.GlobalColor.gray)
@@ -174,23 +174,27 @@ class PyMunkBasicWidget(QWidget):
 
         if distance <= distance_influence:
 
-           force_resultat = intensite / (distance**2)
+            #if distance < distance_influence/2:
 
-           force = direction.normalized() * force_resultat
+                #intensite = intensite*2
 
-           point1 = (pos1.x, pos1.y)
-           point2 = (pos2.x, pos2.y)
+            force_resultat = intensite / (distance**2)
+
+            force = direction.normalized() * force_resultat
+
+            point1 = (pos1.x, pos1.y)
+            point2 = (pos2.x, pos2.y)
 
             #attraction
-           self.ball_body.apply_force_at_world_point((force.x, force.y), point1)
-           self.ball2_body.apply_force_at_world_point((-force.x, -force.y), point2)
+            self.ball_body.apply_force_at_world_point((force.x, force.y), point1)
+            self.ball2_body.apply_force_at_world_point((-force.x, -force.y), point2)
 
             #repultion
-           #self.ball_body.apply_force_at_world_point((-force.x, -force.y), point1)
-           #self.ball2_body.apply_force_at_world_point((force.x, force.y), point2)
+            #self.ball_body.apply_force_at_world_point((-force.x, -force.y), point1)
+            #self.ball2_body.apply_force_at_world_point((force.x, force.y), point2)
 
 
-           print(f"force =  {force_resultat}")
+            print(f"force = {force_resultat}")
 
         if distance > distance_influence:
             print("force = 0")
