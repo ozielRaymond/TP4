@@ -7,8 +7,6 @@ from PyQt6.QtGui import QPainter
 from PyQt6.QtCore import QTimer, Qt, QPointF, pyqtSignal
 import math
 
-from pymunk import Vec2d
-
 if TYPE_CHECKING:
     from controller.main_controller import MainController  # uniquement pour
 
@@ -37,15 +35,12 @@ if TYPE_CHECKING:
 
 class ThreeBodyCanvas(QWidget):
 
-    signaltest = pyqtSignal(object,object,Vec2d,Vec2d,float,tuple)
-
     def __init__(self):
 
         super().__init__()
         if TYPE_CHECKING:
             self.__controller: MainController | None = None
-            #
-            #
+
             self.__cached_three_body_problem = None
 
         self.W, self.H = 1000, 400
@@ -201,7 +196,7 @@ class ThreeBodyCanvas(QWidget):
             return
 
         if distance <= distance_influence:
-           self.signaltest.emit(self.ball_body, self.ball2_body, pos1, pos2, distance, direction)
+            self.__controller.appliquer_force(self.ball_body, self.ball2_body, pos1, pos2, distance, direction)
 
         if distance > distance_influence:
             print("force = 0")

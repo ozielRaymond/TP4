@@ -9,21 +9,22 @@ from view.three_body_canvas import ThreeBodyCanvas
 if TYPE_CHECKING:
     from controller.main_controller import MainController  # uniquement pour
 
+
 class MainWindow(QMainWindow):
-    centralLayout : QVBoxLayout
-    tab_corp_1 : QWidget
-    tab_corp_2 : QWidget
-    tab_corp_3 : QWidget
-    verticalLayoutTab1 : QVBoxLayout
-    verticalLayoutTab2 : QVBoxLayout
-    verticalLayoutTab3 : QVBoxLayout
+    centralLayout: QVBoxLayout
+    tab_corp_1: QWidget
+    tab_corp_2: QWidget
+    tab_corp_3: QWidget
+    verticalLayoutTab1: QVBoxLayout
+    verticalLayoutTab2: QVBoxLayout
+    verticalLayoutTab3: QVBoxLayout
 
     def __init__(self):
         super().__init__()
         loadUi("view/ui/main_window.ui", self)
-        simulation = ThreeBodyCanvas()
+        self.simulation = ThreeBodyCanvas()
 
-        self.centralLayout.insertWidget(0, simulation)
+        self.centralLayout.insertWidget(0, self.simulation)
 
         canvas_corp1 = MPLCanvasCorp()
         canvas_corp2 = MPLCanvasCorp()
@@ -33,10 +34,11 @@ class MainWindow(QMainWindow):
         self.verticalLayoutTab2.addWidget(canvas_corp2)
         self.verticalLayoutTab3.addWidget(canvas_corp3)
 
-        self.resize(1000,800)
+        self.resize(1000, 800)
 
         if TYPE_CHECKING:
             self.__controller: MainController | None = None
 
-    def set_controller(self,controller):
+    def set_controller(self, controller):
         self.__controller = controller
+        self.simulation.set_controller(controller)

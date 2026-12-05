@@ -7,20 +7,22 @@ from PyQt6.QtWidgets import QApplication
 import sys
 import traceback
 
+def qt_exception_hook(exctype, value, tb):
+    traceback.print_exception(exctype, value, tb)
+
 if __name__ == "__main__":
-    def qt_exception_hook(exctype, value, tb):
-        traceback.print_exception(exctype, value, tb)
 
     sys.excepthook = qt_exception_hook
 
     app = QApplication(sys.argv)
-    canvas = ThreeBodyCanvas()
+
     fenetre = MainWindow()
+    canvas = ThreeBodyCanvas()
     model = ThreeBodyModel()
-    controller = MainController(fenetre,model,canvas)
+
+    controller = MainController(fenetre, model, canvas)
     fenetre.set_controller(controller)
     canvas.set_controller(controller)
     fenetre.show()
-
 
     sys.exit(app.exec())
