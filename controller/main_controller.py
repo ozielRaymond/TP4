@@ -13,5 +13,5 @@ class MainController:
         self.__model = model
         self.__canvas = canvas
 
-    def appliquer_force(self, ball_body, ball2_body, pos1, pos2, distance, direction):
-        return self.__model.appliquer_force(ball_body, ball2_body, pos1, pos2, distance, direction)
+    def appliquer_force(self, ball1_body, ball2_body, ball3_body, pos1, pos2, pos3, distance1, distance2, distance3, distance4, direction1, direction2, direction3, direction4):
+        self.__model.appliquer_force(ball1_body, ball2_body, ball3_body, pos1, pos2, pos3, distance1, distance2, distance3, distance4, direction1, direction2, direction3, direction4)

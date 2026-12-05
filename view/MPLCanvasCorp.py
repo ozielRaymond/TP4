@@ -6,7 +6,7 @@ class MPLCanvasCorp(FigureCanvasQTAgg):
     def __init__(self):
         # Création de la figure matplotlib
         self.__fig, self.__ax = plt.subplots()
-        #appel du constructuer de FigureCanvas avec la fig créée en parametre
+        # Appel du constructeur de FigureCanvas avec la fig créée en paramètre
         super().__init__(self.__fig)
         self.plot()
 

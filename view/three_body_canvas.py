@@ -4,34 +4,12 @@ import pymunk
 
 from PyQt6.QtWidgets import QWidget
 from PyQt6.QtGui import QPainter
-from PyQt6.QtCore import QTimer, Qt, QPointF, pyqtSignal
+from PyQt6.QtCore import QTimer, Qt, QPointF
 import math
 
 if TYPE_CHECKING:
     from controller.main_controller import MainController  # uniquement pour
 
-
-# class ThreeBodyCanvas:
-#    __cached_three_body_problem : ThreeBodyModel | None
-#
-#    def __init__(self):
-#        super().__init__()
-#        if TYPE_CHECKING:
-#            self.__controller: MainController | None = None
-#
-#
-#        self.__cached_three_body_problem = None
-#
-#    def set_controller(self,controller):
-#        self.__controller=controller
-#
-#    # TODO Implémenter le gestion de la simulation
-#    def draw_graphics(self):
-#        return
-#
-#    def on_three_body_changed(self,problem):
-#        self.__cached_three_body_problem = problem
-#        self.draw_graphics()
 
 class ThreeBodyCanvas(QWidget):
 
@@ -59,17 +37,20 @@ class ThreeBodyCanvas(QWidget):
         # Espace
         self.space = pymunk.Space()
         # self.space.gravity = (0, -900)
-        # self.space.damping=0.6
+        self.space.damping = 0.6
 
         # --- SOL -------------------------------------------------
         # Segment statique de (0, 50) à (600, 50)
         ground_y = 5
 
         # le static_body évite de créer un corps dynamique pour le sol, il est fixe
-        ground_shape = pymunk.Segment(self.space.static_body,
-                                      (0, ground_y),
-                                      (600, ground_y),
-                                      2)
+        ground_shape = pymunk.Segment(
+            self.space.static_body,
+            (0, ground_y),
+            (600, ground_y),
+            2
+        )
+
         ground_shape.elasticity = 0.8
         ground_shape.friction = 0.8
         self.space.add(ground_shape)
@@ -97,24 +78,24 @@ class ThreeBodyCanvas(QWidget):
         plafond_shape.friction = 0.8
         self.space.add(plafond_shape)
 
-        # --- BOULE -----------------------------------------------
-        mass = 5000
-        self.ball_radius = 20
+        # --- BOULE 1 -----------------------------------------------
+        mass = 5
+        self.ball1_radius = 20
         # L'objet physique de la balle est créé avec un corps dynamique et une forme circulaire
-        self.ball_body = pymunk.Body(mass, pymunk.moment_for_circle(mass, 0, self.ball_radius))
-        self.ball_body.position = (300, 225)
+        self.ball1_body = pymunk.Body(mass, pymunk.moment_for_circle(mass, 0, self.ball1_radius))
+        self.ball1_body.position = (300, 225)
         # L'objet forme de la balle est créé avec un cercle et associé au corps dynamique
-        ball_shape = pymunk.Circle(self.ball_body, self.ball_radius)
+        ball_shape = pymunk.Circle(self.ball1_body, self.ball1_radius)
         ball_shape.elasticity = 1.05
         ball_shape.friction = 1
-        # self.ball_body.apply_impulse_at_local_point((1000,100),(0,15))
+        self.ball1_body.apply_impulse_at_local_point((-1000, -100), (0, -15))
 
-        self.space.add(self.ball_body, ball_shape)
+        self.space.add(self.ball1_body, ball_shape)
 
-        # --- BOULE 2-----------------------------------------------
+        # --- BOULE 2 -----------------------------------------------
         mass = 5
-
         self.ball2_radius = 20
+
         self.ball2_body = pymunk.Body(mass, pymunk.moment_for_circle(mass, 0, self.ball2_radius))
         self.ball2_body.position = (550, 100)
 
@@ -124,6 +105,21 @@ class ThreeBodyCanvas(QWidget):
         self.ball2_body.apply_impulse_at_local_point((-1000, -100), (0, -15))
 
         self.space.add(self.ball2_body, ball2_shape)
+
+        # --- BOULE 3 -----------------------------------------------
+
+        mass = 5
+        self.ball3_radius = 20
+        # L'objet physique de la balle est créé avec un corps dynamique et une forme circulaire
+        self.ball3_body = pymunk.Body(mass, pymunk.moment_for_circle(mass, 0, self.ball3_radius))
+        self.ball3_body.position = (400, 225)
+        # L'objet forme de la balle est créé avec un cercle et associé au corps dynamique
+        ball3_shape = pymunk.Circle(self.ball3_body, self.ball3_radius)
+        ball3_shape.elasticity = 1.05
+        ball3_shape.friction = 1
+        self.ball3_body.apply_impulse_at_local_point((-1000, -100), (0, -15))
+
+        self.space.add(self.ball3_body, ball3_shape)
 
     def update_simulation(self):
         dt = 1 / 60
@@ -146,9 +142,9 @@ class ThreeBodyCanvas(QWidget):
 
         # dessiner plafond<
         painter.setBrush(Qt.GlobalColor.gray)
-        painter.drawRect(0, 398, 595, 450)
+        painter.drawRect(0, 398, self.W, 450)
 
-        # dessiner mur droite
+        # dessiner mur droit
         painter.setBrush(Qt.GlobalColor.gray)
         painter.drawRect(995, 5, 1000, 600)
 
@@ -157,24 +153,29 @@ class ThreeBodyCanvas(QWidget):
         painter.drawRect(0, 0, 5, 1000)
 
         # --- Dessine la balle ---
-        center = QPointF(self.ball_body.position.x, self.ball_body.position.y)
+        center = QPointF(self.ball1_body.position.x, self.ball1_body.position.y)
         painter.setBrush(Qt.GlobalColor.red)
-        painter.drawEllipse(center, self.ball_radius, self.ball_radius)
+        painter.drawEllipse(center, self.ball1_radius, self.ball1_radius)
 
         # --- Dessine la balle 2 ---
         center2 = QPointF(self.ball2_body.position.x, self.ball2_body.position.y)
         painter.setBrush(Qt.GlobalColor.blue)
         painter.drawEllipse(center2, self.ball2_radius, self.ball2_radius)
 
+        # --- Dessine la balle 3 ---
+        center3 = QPointF(self.ball3_body.position.x, self.ball3_body.position.y)
+        painter.setBrush(Qt.GlobalColor.green)
+        painter.drawEllipse(center3, self.ball3_radius, self.ball3_radius)
+
         # --- Décoration rotation (ligne orientée) ---
-        self.draw_radius(painter, self.ball_body.angle, center, self.ball_radius)
+        self.draw_radius(painter, self.ball1_body.angle, center, self.ball1_radius)
         self.draw_radius(painter, self.ball2_body.angle, center2, self.ball2_radius)
 
     def draw_radius(self, painter, angle, center: QPointF, radius):
         # painter.save sauvegarde la position et la rotation actuelles du peintre.
         painter.save()
         painter.setPen(Qt.GlobalColor.white)
-        # Autre approche ici on va deplacer le painter et l'orienter
+        # Autre approche ici, on va déplacer le painter et l'orienter
         painter.translate(center)
         painter.rotate(math.degrees(angle))
         # On dessine dans le nouveau repère
@@ -183,20 +184,27 @@ class ThreeBodyCanvas(QWidget):
         # painter.restore remet le peintre dans son état initial.
         painter.restore()
 
-
     def force(self):
-        pos1 = self.ball_body.position
+        pos1 = self.ball1_body.position
         pos2 = self.ball2_body.position
-        direction = pos2 - pos1
-        distance = direction.length
+        pos3 = self.ball3_body.position
+
+        direction1 = pos2 - pos1
+        direction2 = pos3 - pos1
+        direction3 = pos1 - pos2
+        direction4 = pos3 - pos2
+
+        distance1 = direction1.length
+        distance2 = direction2.length
+        distance3 = direction3.length
+        distance4 = direction4.length
 
         distance_influence = 200
 
-        if distance < 1:
+        if distance1 < 1 or distance2 < 1 or distance3 < 1 or distance4 < 1:
             return
 
-        if distance <= distance_influence:
-            self.__controller.appliquer_force(self.ball_body, self.ball2_body, pos1, pos2, distance, direction)
-
-        if distance > distance_influence:
-            print("force = 0")
+        if distance1 <= distance_influence or distance2 <= distance_influence or distance3 <= distance_influence or distance4 <= distance_influence:
+            self.__controller.appliquer_force(self.ball1_body, self.ball2_body, self.ball3_body, pos1, pos2, pos3,
+                                              distance1, distance2, distance3, distance4, direction1, direction2,
+                                              direction3, direction4)
