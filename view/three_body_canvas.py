@@ -14,6 +14,7 @@ if TYPE_CHECKING:
 class ThreeBodyCanvas(QWidget):
 
     def __init__(self):
+        self.__simulation_prete = False
         super().__init__()
         if TYPE_CHECKING:
             self.__controller: MainController | None
@@ -36,8 +37,6 @@ class ThreeBodyCanvas(QWidget):
         self.timer.start(16)
 
         self.update()
-
-
 
     def pause_simulation(self):
         pass
@@ -129,13 +128,19 @@ class ThreeBodyCanvas(QWidget):
 
         self.space.add(self.ball3_body, ball3_shape)
 
+        self.__simulation_prete = True
+
     def update_simulation(self):
         dt = 1 / 60
         self.force()
+        self.update_graphs()
         self.space.step(dt)
         self.update()
 
     def paintEvent(self, event):
+        if not self.__simulation_prete:
+            return
+
         painter = QPainter(self)
         # Améliore l'affichage des diagonales trop pixelisées
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
@@ -193,6 +198,13 @@ class ThreeBodyCanvas(QWidget):
         # painter.restore remet le peintre dans son état initial.
         painter.restore()
 
+    def update_graphs(self):
+        position1 = self.ball1_body.position
+        position2 = self.ball2_body.position
+        position3 = self.ball3_body.position
+
+        self.__controller.modify_graph(position1, position2, position3)
+
     def force(self):
         pos1 = self.ball1_body.position
         pos2 = self.ball2_body.position
@@ -216,6 +228,3 @@ class ThreeBodyCanvas(QWidget):
             self.__controller.appliquer_force(self.ball1_body, self.ball2_body, self.ball3_body, pos1, pos2, pos3,
                                               distance1, distance2, distance3, direction1, direction2,
                                               direction3)
-
-
-

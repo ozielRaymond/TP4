@@ -1,18 +1,19 @@
-from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg
-import matplotlib.pyplot as plt
-import numpy as np
+import math
+from PyQt6.QtWidgets import QWidget
 
-class MPLCanvasCorp(FigureCanvasQTAgg):
+
+class MPLCanvasCorp(QWidget):
+
     def __init__(self):
-        # Création de la figure matplotlib
-        self.__fig, self.__ax = plt.subplots()
-        # Appel du constructeur de FigureCanvas avec la fig créée en paramètre
-        super().__init__(self.__fig)
-        self.plot()
+        super().__init__()
 
-    def plot(self):
-        # Add specific code to the canvas!
-        x = np.linspace(0, 10, 100)
-        y = np.sin(x)
-        self.__ax.plot(x, y)
-        self.__ax.set_title("Exemple Sin(x)")
+        self.sets_cords = list()
+
+    def plot(self, pos: tuple):
+        x, y = pos
+        self.sets_cords.append(math.sqrt(x**2 + y**2))
+
+        self.sets_cords = self.sets_cords[-200:]
+
+        if not self.isVisible():
+            return

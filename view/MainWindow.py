@@ -30,13 +30,13 @@ class MainWindow(QMainWindow):
 
         self.centralLayout.insertWidget(0, self.simulation)
 
-        canvas_corp1 = MPLCanvasCorp()
-        canvas_corp2 = MPLCanvasCorp()
-        canvas_corp3 = MPLCanvasCorp()
+        self.canvas_corp1 = MPLCanvasCorp()
+        self.canvas_corp2 = MPLCanvasCorp()
+        self.canvas_corp3 = MPLCanvasCorp()
 
-        self.verticalLayoutTab1.addWidget(canvas_corp1)
-        self.verticalLayoutTab2.addWidget(canvas_corp2)
-        self.verticalLayoutTab3.addWidget(canvas_corp3)
+        self.verticalLayoutTab1.addWidget(self.canvas_corp1)
+        self.verticalLayoutTab2.addWidget(self.canvas_corp2)
+        self.verticalLayoutTab3.addWidget(self.canvas_corp3)
 
         self.resize(1000, 800)
 

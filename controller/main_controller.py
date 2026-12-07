@@ -28,3 +28,8 @@ class MainController:
 
     def pause_simulation(self):
         self.__canvas.pause_simulation()
+
+    def modify_graph(self, pos1, pos2, pos3):
+        self.__view.canvas_corp1.plot(pos1)
+        self.__view.canvas_corp2.plot(pos2)
+        self.__view.canvas_corp3.plot(pos3)
