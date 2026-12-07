@@ -37,6 +37,8 @@ class ThreeBodyCanvas(QWidget):
 
         self.update()
 
+
+
     def pause_simulation(self):
         pass
 
@@ -55,11 +57,7 @@ class ThreeBodyCanvas(QWidget):
 
         # le static_body évite de créer un corps dynamique pour le sol, il est fixe
         ground_shape = pymunk.Segment(
-            self.space.static_body,
-            (0, ground_y),
-            (600, ground_y),
-            2
-        )
+            self.space.static_body,(0, ground_y),(self.W, ground_y), 2)
 
         ground_shape.elasticity = 0.8
         ground_shape.friction = 0.8
@@ -83,7 +81,7 @@ class ThreeBodyCanvas(QWidget):
 
         plafond_y = 400
 
-        plafond_shape = pymunk.Segment(self.space.static_body, (0, plafond_y), (600, plafond_y), 2)
+        plafond_shape = pymunk.Segment(self.space.static_body, (0, plafond_y), (self.W, plafond_y), 2)
         plafond_shape.elasticity = 0.8
         plafond_shape.friction = 0.8
         self.space.add(plafond_shape)
@@ -202,23 +200,22 @@ class ThreeBodyCanvas(QWidget):
 
         direction1 = pos2 - pos1
         direction2 = pos3 - pos1
-        direction3 = pos1 - pos2
-        direction4 = pos3 - pos2
+        direction3 = pos3 - pos2
 
         distance1 = direction1.length
         distance2 = direction2.length
         distance3 = direction3.length
-        distance4 = direction4.length
+
 
         distance_influence = 200
 
-        if distance1 < 1 or distance2 < 1 or distance3 < 1 or distance4 < 1:
+        if distance1 < 1 or distance2 < 1 or distance3 < 1:
             return
 
-        if distance1 <= distance_influence or distance2 <= distance_influence or distance3 <= distance_influence or distance4 <= distance_influence:
+        if distance1 <= distance_influence or distance2 <= distance_influence or distance3 <= distance_influence:
             self.__controller.appliquer_force(self.ball1_body, self.ball2_body, self.ball3_body, pos1, pos2, pos3,
-                                              distance1, distance2, distance3, distance4, direction1, direction2,
-                                              direction3, direction4)
+                                              distance1, distance2, distance3, direction1, direction2,
+                                              direction3)
 
 
 

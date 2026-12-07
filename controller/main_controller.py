@@ -18,11 +18,13 @@ class MainController:
         self.__view.startButton.clicked.connect(self.commencer_simulation)
         self.__view.pauseButton.clicked.connect(self.pause_simulation)
 
-    def appliquer_force(self, ball1_body, ball2_body, ball3_body, pos1, pos2, pos3, distance1, distance2, distance3, distance4, direction1, direction2, direction3, direction4):
-        self.__model.appliquer_force(ball1_body, ball2_body, ball3_body, pos1, pos2, pos3, distance1, distance2, distance3, distance4, direction1, direction2, direction3, direction4)
+    def appliquer_force(self, ball1_body, ball2_body, ball3_body, pos1, pos2, pos3, distance1, distance2, distance3, direction1, direction2, direction3):
+        self.__model.appliquer_force(ball1_body, ball2_body, ball3_body, pos1, pos2, pos3, distance1, distance2, distance3, direction1, direction2, direction3)
 
     def commencer_simulation(self):
         self.__canvas.commencer_simulation()
+        self.__view.pauseButton.setEnabled(True)
+        self.__view.stopButton.setEnabled(True)
 
     def pause_simulation(self):
         self.__canvas.pause_simulation()
