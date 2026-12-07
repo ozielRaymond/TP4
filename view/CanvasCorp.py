@@ -2,7 +2,7 @@ import math
 from PyQt6.QtWidgets import QWidget
 
 
-class MPLCanvasCorp(QWidget):
+class CanvasCorp(QWidget):
 
     def __init__(self):
         super().__init__()

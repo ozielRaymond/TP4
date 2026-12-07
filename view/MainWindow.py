@@ -3,7 +3,7 @@ from typing import TYPE_CHECKING
 from PyQt6.QtWidgets import QMainWindow, QVBoxLayout, QWidget, QPushButton
 from PyQt6.uic import loadUi
 
-from view.MPLCanvasCorp import MPLCanvasCorp
+from view.CanvasCorp import CanvasCorp
 from view.three_body_canvas import ThreeBodyCanvas
 
 if TYPE_CHECKING:
@@ -30,9 +30,9 @@ class MainWindow(QMainWindow):
 
         self.centralLayout.insertWidget(0, self.simulation)
 
-        self.canvas_corp1 = MPLCanvasCorp()
-        self.canvas_corp2 = MPLCanvasCorp()
-        self.canvas_corp3 = MPLCanvasCorp()
+        self.canvas_corp1 = CanvasCorp()
+        self.canvas_corp2 = CanvasCorp()
+        self.canvas_corp3 = CanvasCorp()
 
         self.verticalLayoutTab1.addWidget(self.canvas_corp1)
         self.verticalLayoutTab2.addWidget(self.canvas_corp2)
