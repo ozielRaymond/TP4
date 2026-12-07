@@ -1,3 +1,5 @@
+from PyQt6.QtWidgets import QPushButton
+
 from model.three_body_model import ThreeBodyModel
 from view.three_body_canvas import ThreeBodyCanvas
 from view.MainWindow import MainWindow
@@ -11,7 +13,16 @@ class MainController:
     def __init__(self, view, model, canvas):
         self.__view = view
         self.__model = model
-        self.__canvas = canvas
+        self.__canvas = view.simulation
+
+        self.__view.startButton.clicked.connect(self.commencer_simulation)
+        self.__view.pauseButton.clicked.connect(self.pause_simulation)
 
     def appliquer_force(self, ball1_body, ball2_body, ball3_body, pos1, pos2, pos3, distance1, distance2, distance3, distance4, direction1, direction2, direction3, direction4):
         self.__model.appliquer_force(ball1_body, ball2_body, ball3_body, pos1, pos2, pos3, distance1, distance2, distance3, distance4, direction1, direction2, direction3, direction4)
+
+    def commencer_simulation(self):
+        self.__canvas.commencer_simulation()
+
+    def pause_simulation(self):
+        self.__canvas.pause_simulation()

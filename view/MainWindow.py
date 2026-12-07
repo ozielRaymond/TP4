@@ -1,6 +1,6 @@
 from typing import TYPE_CHECKING
 
-from PyQt6.QtWidgets import QMainWindow, QVBoxLayout, QWidget
+from PyQt6.QtWidgets import QMainWindow, QVBoxLayout, QWidget, QPushButton
 from PyQt6.uic import loadUi
 
 from view.MPLCanvasCorp import MPLCanvasCorp
@@ -18,6 +18,10 @@ class MainWindow(QMainWindow):
     verticalLayoutTab1: QVBoxLayout
     verticalLayoutTab2: QVBoxLayout
     verticalLayoutTab3: QVBoxLayout
+
+    startButton: QPushButton
+    stopButton: QPushButton
+    pauseButton: QPushButton
 
     def __init__(self):
         super().__init__()
@@ -38,6 +42,10 @@ class MainWindow(QMainWindow):
 
         if TYPE_CHECKING:
             self.__controller: MainController | None = None
+
+        self.startButton.setEnabled(True)
+        self.stopButton.setEnabled(False)
+        self.pauseButton.setEnabled(False)
 
     def set_controller(self, controller):
         self.__controller = controller

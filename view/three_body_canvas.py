@@ -14,21 +14,31 @@ if TYPE_CHECKING:
 class ThreeBodyCanvas(QWidget):
 
     def __init__(self):
-
         super().__init__()
         if TYPE_CHECKING:
-            self.__controller: MainController | None = None
+            self.__controller: MainController | None
 
+            self.__controller = None
             self.__cached_three_body_problem = None
 
         self.W, self.H = 1000, 400
         self.setFixedSize(self.W, self.H)
 
+    def commencer_simulation(self):
+
+        if hasattr(self, "timer") and self.timer.isActive():
+            return
+
+        self.init_simulation()
+
         self.timer = QTimer()
         self.timer.timeout.connect(self.update_simulation)
         self.timer.start(16)
 
-        self.init_simulation()
+        self.update()
+
+    def pause_simulation(self):
+        pass
 
     def set_controller(self, controller):
         self.__controller = controller
@@ -170,6 +180,7 @@ class ThreeBodyCanvas(QWidget):
         # --- Décoration rotation (ligne orientée) ---
         self.draw_radius(painter, self.ball1_body.angle, center, self.ball1_radius)
         self.draw_radius(painter, self.ball2_body.angle, center2, self.ball2_radius)
+        self.draw_radius(painter, self.ball3_body.angle, center3, self.ball3_radius)
 
     def draw_radius(self, painter, angle, center: QPointF, radius):
         # painter.save sauvegarde la position et la rotation actuelles du peintre.
@@ -208,3 +219,6 @@ class ThreeBodyCanvas(QWidget):
             self.__controller.appliquer_force(self.ball1_body, self.ball2_body, self.ball3_body, pos1, pos2, pos3,
                                               distance1, distance2, distance3, distance4, direction1, direction2,
                                               direction3, direction4)
+
+
+
