@@ -1,5 +1,7 @@
 from typing import TYPE_CHECKING
 
+from PyQt6.QtGui import QAction
+from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import QMainWindow, QVBoxLayout, QWidget, QPushButton
 from PyQt6.uic import loadUi
 
@@ -31,7 +33,7 @@ class MainWindow(QMainWindow):
         loadUi("view/ui/main_window.ui", self)
         self.simulation = ThreeBodyCanvas()
 
-        self.centralLayout.insertWidget(0, self.simulation)
+        self.centralLayout.insertWidget(0, self.simulation, alignment=Qt.AlignmentFlag.AlignCenter)
 
         self.canvas_corp1 = CanvasCorp("Red")
         self.canvas_corp2 = CanvasCorp("Blue")

@@ -151,7 +151,7 @@
   <widget class="QStatusBar" name="statusbar"/>
   <action name="actionModifier_les_param_de_simul">
    <property name="text">
-    <string>Parametres de simulation</string>
+    <string>Paramètres de simulation</string>
    </property>
   </action>
  </widget>
