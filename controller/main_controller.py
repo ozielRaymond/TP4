@@ -28,6 +28,8 @@ class MainController:
         self.__view.pauseButton.setEnabled(True)
         self.__view.clearButton.setEnabled(True)
         self.__view.resumeButton.setEnabled(False)
+        self.__view.menuOptions.setEnabled(False)
+
 
     def pause_simulation(self):
         self.__canvas.pause_simulation()
@@ -41,6 +43,9 @@ class MainController:
 
     def clear_simulation(self):
         self.__canvas.clear_simulation()
+        self.__view.menuOptions.setEnabled(True)
+        self.__view.pauseButton.setEnabled(False)
+        self.__view.resumeButton.setEnabled(False)
 
     def modify_graph(self, pos1, pos2, pos3):
         self.__view.canvas_corp1.plot(pos1)

@@ -2,7 +2,7 @@ from typing import TYPE_CHECKING
 
 from PyQt6.QtGui import QAction
 from PyQt6.QtCore import Qt
-from PyQt6.QtWidgets import QMainWindow, QVBoxLayout, QWidget, QPushButton
+from PyQt6.QtWidgets import QMainWindow, QVBoxLayout, QWidget, QPushButton, QMenu
 from PyQt6.uic import loadUi
 
 from view.CanvasCorp import CanvasCorp
@@ -25,6 +25,8 @@ class MainWindow(QMainWindow):
     clearButton: QPushButton
     pauseButton: QPushButton
     resumeButton: QPushButton
+
+    menuOptions: QMenu
 
     actionModifier_les_param_de_simul: QAction
 
