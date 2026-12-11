@@ -24,6 +24,8 @@ class MainWindow(QMainWindow):
     pauseButton: QPushButton
     resumeButton: QPushButton
 
+    actionModifier_les_param_de_simul: QAction
+
     def __init__(self):
         super().__init__()
         loadUi("view/ui/main_window.ui", self)
@@ -48,6 +50,12 @@ class MainWindow(QMainWindow):
         self.clearButton.setEnabled(False)
         self.pauseButton.setEnabled(False)
         self.resumeButton.setEnabled(False)
+        self.actionModifier_les_param_de_simul.triggered.connect(self.open_parametres_simulation)
+
+    @staticmethod
+    def open_parametres_simulation():
+        dialog = loadUi("view/ui/dialog_window.ui")
+        dialog.exec()
 
     def set_controller(self, controller):
         self.__controller = controller

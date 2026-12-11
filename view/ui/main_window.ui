@@ -10,14 +10,11 @@
     <height>780</height>
    </rect>
   </property>
-
   <property name="windowTitle">
    <string>Graphe Editor</string>
   </property>
-
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="centralLayout">
-
     <property name="leftMargin">
      <number>20</number>
     </property>
@@ -30,11 +27,8 @@
     <property name="bottomMargin">
      <number>20</number>
     </property>
-
-    <!-- Boutons principaux -->
     <item>
      <layout class="QHBoxLayout" name="horizontalLayout_2">
-
       <item>
        <widget class="QPushButton" name="startButton">
         <property name="text">
@@ -42,7 +36,6 @@
         </property>
        </widget>
       </item>
-
       <item>
        <widget class="QPushButton" name="clearButton">
         <property name="text">
@@ -50,7 +43,6 @@
         </property>
        </widget>
       </item>
-
       <item>
        <widget class="QPushButton" name="pauseButton">
         <property name="text">
@@ -58,7 +50,6 @@
         </property>
        </widget>
       </item>
-
       <item>
        <widget class="QPushButton" name="resumeButton">
         <property name="text">
@@ -66,31 +57,23 @@
         </property>
        </widget>
       </item>
-
      </layout>
     </item>
-
-    <!-- Onglets -->
     <item>
      <widget class="QTabWidget" name="tabWidget">
-
       <property name="sizePolicy">
        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
         <horstretch>0</horstretch>
         <verstretch>1</verstretch>
        </sizepolicy>
       </property>
-
       <property name="currentIndex">
        <number>0</number>
       </property>
-
-      <!-- TAB 1 -->
       <widget class="QWidget" name="tab_corp_1">
        <attribute name="title">
         <string>Corp 1</string>
        </attribute>
-
        <layout class="QVBoxLayout" name="verticalLayoutTab1">
         <property name="leftMargin">
          <number>0</number>
@@ -105,15 +88,11 @@
          <number>0</number>
         </property>
        </layout>
-
       </widget>
-
-      <!-- TAB 2 -->
       <widget class="QWidget" name="tab_corp_2">
        <attribute name="title">
         <string>Corp 2</string>
        </attribute>
-
        <layout class="QVBoxLayout" name="verticalLayoutTab2">
         <property name="leftMargin">
          <number>0</number>
@@ -128,15 +107,11 @@
          <number>0</number>
         </property>
        </layout>
-
       </widget>
-
-      <!-- TAB 3 -->
       <widget class="QWidget" name="tab_corp_3">
        <attribute name="title">
         <string>Corp 3</string>
        </attribute>
-
        <layout class="QVBoxLayout" name="verticalLayoutTab3">
         <property name="leftMargin">
          <number>0</number>
@@ -151,30 +126,35 @@
          <number>0</number>
         </property>
        </layout>
-
       </widget>
-
      </widget>
     </item>
-
    </layout>
   </widget>
-
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>1031</width>
+     <width>1000</width>
      <height>33</height>
     </rect>
    </property>
+   <widget class="QMenu" name="menuOptions">
+    <property name="title">
+     <string>Options</string>
+    </property>
+    <addaction name="actionModifier_les_param_de_simul"/>
+   </widget>
+   <addaction name="menuOptions"/>
   </widget>
-
   <widget class="QStatusBar" name="statusbar"/>
-
+  <action name="actionModifier_les_param_de_simul">
+   <property name="text">
+    <string>Parametres de simulation</string>
+   </property>
+  </action>
  </widget>
-
  <resources/>
  <connections/>
 </ui>
