@@ -15,7 +15,7 @@ class CanvasCorp(QWidget):
 
     def plot(self, pos: tuple):
         x, y = pos
-        self.sets_cords.append(math.sqrt(x**2 + y**2))
+        self.sets_cords.append(math.sqrt(x ** 2 + y ** 2))
         self.sets_cords = self.sets_cords[-200:]
         self.update()
 
@@ -34,17 +34,26 @@ class CanvasCorp(QWidget):
 
         painter.setPen(QColor("Black"))
         painter.drawLine(35, 0, 35, h)
-        painter.drawLine(0, h-marge, w, h-marge)
+        painter.drawLine(0, h - marge, w, h - marge)
+        painter.drawText(QPointF(50, 10), "Distance de l'origine")
+
+        painter.drawLine(35, 0, 30, 8)
+        painter.drawLine(35, 0, 40, 8)
+
+        painter.drawLine(w, h - marge, w - 8, h - marge - 5)
+        painter.drawLine(w, h - marge, w - 8, h - marge + 5)
+
+        painter.drawText(QPointF(w - marge * 5, h - marge * 2), "Temps")
 
         valeur_max = 1100
-        intervalle_point_x = (w - 35)/200
+        intervalle_point_x = (w - 35) / 200
 
         point_x = 35
         precedente = None
 
         painter.setPen(QColor(self.ball_color))
         for valeur in self.sets_cords:
-            point_y = (h-marge)-(valeur/valeur_max) * (h-2 * marge)
+            point_y = (h - marge) - (valeur / valeur_max) * (h - 2 * marge)
 
             # Suggestion de l'IA : Utiliser un QPointF pour stocker les cordonnés de facon propre et compatible avec QT
             # TODO Ajouter un commentaire de compréhension pour montrer qu'on comprend
