@@ -27,6 +27,10 @@ class ThreeBodyCanvas(QWidget):
 
         self.init_simulation()
 
+        self.trace_boule1 = []
+        self.trace_boule2 = []
+        self.trace_boule3 = []
+
     def commencer_simulation(self):
         self.init_simulation()
         self.timer = QTimer()
@@ -44,7 +48,6 @@ class ThreeBodyCanvas(QWidget):
     def clear_simulation(self):
         self.init_simulation()
         self.timer.stop()
-
 
     def set_controller(self, controller):
         self.__controller = controller
@@ -140,6 +143,15 @@ class ThreeBodyCanvas(QWidget):
         self.force()
         self.update_graphs()
         self.space.step(dt)
+
+        self.trace_boule1.append(QPointF(self.ball1_body.position.x, self.ball1_body.position.y))
+        self.trace_boule2.append(QPointF(self.ball2_body.position.x, self.ball2_body.position.y))
+        self.trace_boule3.append(QPointF(self.ball3_body.position.x, self.ball3_body.position.y))
+
+        self.trace_boule1 = self.trace_boule1[-80:]
+        self.trace_boule2 = self.trace_boule2[-80:]
+        self.trace_boule3 = self.trace_boule3[-80:]
+
         self.update()
 
     def paintEvent(self, event):
@@ -147,18 +159,35 @@ class ThreeBodyCanvas(QWidget):
             return
 
         painter = QPainter(self)
-        # Améliore l'affichage des diagonales trop pixelisées
-        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+
 
         # Repère pymunk : origine en bas à gauche, Y vers le haut
         painter.translate(0, self.H)
         painter.scale(1, -1)
 
+        # Améliore l'affichage des diagonales trop pixelisées
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+
+        # --- Dessine les traces ---
+        painter.setPen(Qt.GlobalColor.red)
+        for i in range(1, len(self.trace_boule1)):
+            painter.drawLine(self.trace_boule1[i - 1], self.trace_boule1[i])
+
+        painter.setPen(Qt.GlobalColor.blue)
+        for i in range(1, len(self.trace_boule2)):
+            painter.drawLine(self.trace_boule2[i - 1], self.trace_boule2[i])
+
+        painter.setPen(Qt.GlobalColor.green)
+        for i in range(1, len(self.trace_boule3)):
+            painter.drawLine(self.trace_boule3[i - 1], self.trace_boule3[i])
+
+        painter.setPen(Qt.GlobalColor.black)
+
         # --- Dessine le sol ---
         painter.setBrush(Qt.GlobalColor.gray)
         painter.drawRect(0, 0, self.W, 5)
 
-        # dessiner plafond<
+        # dessiner plafond
         painter.setBrush(Qt.GlobalColor.gray)
         painter.drawRect(0, 398, self.W, 450)
 
