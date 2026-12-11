@@ -17,6 +17,8 @@ class MainController:
 
         self.__view.startButton.clicked.connect(self.commencer_simulation)
         self.__view.pauseButton.clicked.connect(self.pause_simulation)
+        self.__view.resumeButton.clicked.connect(self.resume_simulation)
+        self.__view.clearButton.clicked.connect(self.clear_simulation)
 
     def appliquer_force(self, ball1_body, ball2_body, ball3_body, pos1, pos2, pos3, distance1, distance2, distance3, direction1, direction2, direction3):
         self.__model.appliquer_force(ball1_body, ball2_body, ball3_body, pos1, pos2, pos3, distance1, distance2, distance3, direction1, direction2, direction3)
@@ -24,10 +26,21 @@ class MainController:
     def commencer_simulation(self):
         self.__canvas.commencer_simulation()
         self.__view.pauseButton.setEnabled(True)
-        self.__view.stopButton.setEnabled(True)
+        self.__view.clearButton.setEnabled(True)
+        self.__view.resumeButton.setEnabled(False)
 
     def pause_simulation(self):
         self.__canvas.pause_simulation()
+        self.__view.resumeButton.setEnabled(True)
+        self.__view.pauseButton.setEnabled(False)
+
+    def resume_simulation(self):
+        self.__canvas.resume_simulation()
+        self.__view.resumeButton.setEnabled(False)
+        self.__view.pauseButton.setEnabled(True)
+
+    def clear_simulation(self):
+        self.__canvas.clear_simulation()
 
     def modify_graph(self, pos1, pos2, pos3):
         self.__view.canvas_corp1.plot(pos1)

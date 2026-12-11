@@ -20,8 +20,9 @@ class MainWindow(QMainWindow):
     verticalLayoutTab3: QVBoxLayout
 
     startButton: QPushButton
-    stopButton: QPushButton
+    clearButton: QPushButton
     pauseButton: QPushButton
+    resumeButton: QPushButton
 
     def __init__(self):
         super().__init__()
@@ -44,8 +45,9 @@ class MainWindow(QMainWindow):
             self.__controller: MainController | None = None
 
         self.startButton.setEnabled(True)
-        self.stopButton.setEnabled(False)
+        self.clearButton.setEnabled(False)
         self.pauseButton.setEnabled(False)
+        self.resumeButton.setEnabled(False)
 
     def set_controller(self, controller):
         self.__controller = controller

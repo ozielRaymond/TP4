@@ -25,13 +25,10 @@ class ThreeBodyCanvas(QWidget):
         self.W, self.H = 1000, 400
         self.setFixedSize(self.W, self.H)
 
-    def commencer_simulation(self):
-
-        if hasattr(self, "timer") and self.timer.isActive():
-            return
-
         self.init_simulation()
 
+    def commencer_simulation(self):
+        self.init_simulation()
         self.timer = QTimer()
         self.timer.timeout.connect(self.update_simulation)
         self.timer.start(16)
@@ -39,7 +36,15 @@ class ThreeBodyCanvas(QWidget):
         self.update()
 
     def pause_simulation(self):
-        pass
+        self.timer.stop()
+
+    def resume_simulation(self):
+        self.timer.start()
+
+    def clear_simulation(self):
+        self.init_simulation()
+        self.timer.stop()
+
 
     def set_controller(self, controller):
         self.__controller = controller
