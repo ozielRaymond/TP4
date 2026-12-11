@@ -1,0 +1,6 @@
+1 - Faire un menu pour choisir les propriétés des balles + G (Désactiver l'option dans le menu quand la simulation n'est pas sur pause)
+2 - Faire une option pour choisir la position initiale des balles (Options prédéfinies ou a la main)
+3 - Ajuster les boutons pour match les features
+4 - Mettre la simualtion dans le modele
+5 - Ajustement des getionaires d'acces, clean up du code et correction des conventions de nommage
+6 - Documentation

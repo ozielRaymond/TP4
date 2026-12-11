@@ -1,5 +1,3 @@
-from PyQt6.QtWidgets import QPushButton
-
 from model.three_body_model import ThreeBodyModel
 from view.three_body_canvas import ThreeBodyCanvas
 from view.MainWindow import MainWindow
