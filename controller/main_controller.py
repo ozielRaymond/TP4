@@ -18,6 +18,12 @@ class MainController:
         self.__view.resumeButton.clicked.connect(self.resume_simulation)
         self.__view.clearButton.clicked.connect(self.clear_simulation)
 
+    def get_gravitation(self):
+        return self.__model.G
+
+    def set_gravitation(self, gravitation):
+        self.__model.G = gravitation
+
     def appliquer_force(self, ball1_body, ball2_body, ball3_body, pos1, pos2, pos3, distance1, distance2, distance3, direction1, direction2, direction3):
         self.__model.appliquer_force(ball1_body, ball2_body, ball3_body, pos1, pos2, pos3, distance1, distance2, distance3, direction1, direction2, direction3)
 

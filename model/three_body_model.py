@@ -12,8 +12,6 @@ class ThreeBodyModel(QObject):
     __position_body_two: float = None
     __position_body_three: float = None
 
-    __G: float = None
-
     bodiesChanged = pyqtSignal()
 
     def __init__(self):
@@ -27,19 +25,17 @@ class ThreeBodyModel(QObject):
         self.__position_body_two = None
         self.__position_body_three = None
 
-        self.__G = CONSTANTE_GRAVITATIONNELLE
+        self.G = 50000000
 
-    @staticmethod
-    def appliquer_force(ball1_body, ball2_body, ball3_body, pos1, pos2, pos3, distance1, distance2, distance3, direction1, direction2, direction3):
-        intensite = 50000000
+    def appliquer_force(self, ball1_body, ball2_body, ball3_body, pos1, pos2, pos3, distance1, distance2, distance3, direction1, direction2, direction3):
 
-        force_resultat1 = intensite / (distance1 ** 2)
+        force_resultat1 = self.G/ (distance1 ** 2)
         force1 = direction1.normalized() * force_resultat1
 
-        force_resultat2 = intensite / (distance2 ** 2)
+        force_resultat2 = self.G / (distance2 ** 2)
         force2 = direction2.normalized() * force_resultat2
 
-        force_resultat3 = intensite / (distance3 ** 2)
+        force_resultat3 = self.G / (distance3 ** 2)
         force3 = direction3.normalized() * force_resultat3
 
 

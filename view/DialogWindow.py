@@ -24,13 +24,19 @@ class DialogWindow(QDialog):
         if TYPE_CHECKING:
             self.__controller: MainController | None = None
 
+        self.gravity_factor = 10000000
+
         self.doubleSpinBoxCorp1.valueChanged.connect(self.horizontalSliderCorp1.setValue)
         self.doubleSpinBoxCorp2.valueChanged.connect(self.horizontalSliderCorp2.setValue)
         self.doubleSpinBoxCorp3.valueChanged.connect(self.horizontalSliderCorp3.setValue)
 
+        self.doubleSpinBoxConstanteGravitationnelle.valueChanged.connect(self.horizontalSliderConstanteGravitationnelle.setValue)
+
         self.horizontalSliderCorp1.valueChanged.connect(self.doubleSpinBoxCorp1.setValue)
         self.horizontalSliderCorp2.valueChanged.connect(self.doubleSpinBoxCorp2.setValue)
         self.horizontalSliderCorp3.valueChanged.connect(self.doubleSpinBoxCorp3.setValue)
+
+        self.horizontalSliderConstanteGravitationnelle.valueChanged.connect(self.doubleSpinBoxConstanteGravitationnelle.setValue)
 
         self.accepted.connect(self.set_valeurs)
 
@@ -39,10 +45,20 @@ class DialogWindow(QDialog):
         self.__controller.set_mass2(self.doubleSpinBoxCorp2.value())
         self.__controller.set_mass3(self.doubleSpinBoxCorp3.value())
 
+        self.__controller.set_gravitation(self.doubleSpinBoxConstanteGravitationnelle.value()*self.gravity_factor)
+
     def set_controller(self, controller):
         self.__controller = controller
 
     def init_valeurs(self):
+        self.doubleSpinBoxConstanteGravitationnelle.setRange(0, 10)
+        self.horizontalSliderConstanteGravitationnelle.setRange(0, 10)
+        self.horizontalSliderConstanteGravitationnelle.setSingleStep(1)
+
+        self.doubleSpinBoxConstanteGravitationnelle.setValue(int(self.__controller.get_gravitation()/self.gravity_factor))
+        self.horizontalSliderConstanteGravitationnelle.setValue(int(self.__controller.get_gravitation()/self.gravity_factor))
+
+
         self.doubleSpinBoxCorp1.setRange(0, 10)
         self.doubleSpinBoxCorp2.setRange(0, 10)
         self.doubleSpinBoxCorp3.setRange(0, 10)
