@@ -21,6 +21,24 @@ class MainController:
     def appliquer_force(self, ball1_body, ball2_body, ball3_body, pos1, pos2, pos3, distance1, distance2, distance3, direction1, direction2, direction3):
         self.__model.appliquer_force(ball1_body, ball2_body, ball3_body, pos1, pos2, pos3, distance1, distance2, distance3, direction1, direction2, direction3)
 
+    def get_mass1(self):
+        return self.__canvas.mass1
+
+    def get_mass2(self):
+        return self.__canvas.mass2
+
+    def get_mass3(self):
+        return self.__canvas.mass3
+
+    def set_mass1(self, mass1):
+        self.__canvas.mass1 = mass1
+
+    def set_mass2(self, mass2):
+        self.__canvas.mass2 = mass2
+
+    def set_mass3(self, mass3):
+        self.__canvas.mass3 = mass3
+
     def commencer_simulation(self):
         self.__canvas.commencer_simulation()
         self.__view.pauseButton.setEnabled(True)

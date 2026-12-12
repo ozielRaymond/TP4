@@ -5,6 +5,7 @@ from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import QMainWindow, QVBoxLayout, QWidget, QPushButton, QMenu
 from PyQt6.uic import loadUi
 
+from view.DialogWindow import DialogWindow
 from view.CanvasCorp import CanvasCorp
 from view.three_body_canvas import ThreeBodyCanvas
 
@@ -56,9 +57,10 @@ class MainWindow(QMainWindow):
         self.resumeButton.setEnabled(False)
         self.actionModifier_les_param_de_simul.triggered.connect(self.open_parametres_simulation)
 
-    @staticmethod
-    def open_parametres_simulation():
-        dialog = loadUi("view/ui/dialog_window.ui")
+    def open_parametres_simulation(self):
+        dialog = DialogWindow(self)
+        dialog.set_controller(self.__controller)
+        dialog.init_valeurs()
         dialog.exec()
 
     def set_controller(self, controller):

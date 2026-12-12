@@ -25,6 +25,10 @@ class ThreeBodyCanvas(QWidget):
         self.W, self.H = 1000, 400
         self.setFixedSize(self.W, self.H)
 
+        self.mass1 = 5
+        self.mass2 = 5
+        self.mass3 = 5
+
         self.init_simulation()
 
         self.trace_boule1 = []
@@ -94,10 +98,9 @@ class ThreeBodyCanvas(QWidget):
         self.space.add(plafond_shape)
 
         # --- BOULE 1 -----------------------------------------------
-        mass = 5
         self.ball1_radius = 20
         # L'objet physique de la balle est créé avec un corps dynamique et une forme circulaire
-        self.ball1_body = pymunk.Body(mass, pymunk.moment_for_circle(mass, 0, self.ball1_radius))
+        self.ball1_body = pymunk.Body(self.mass1, pymunk.moment_for_circle(self.mass1, 0, self.ball1_radius))
         self.ball1_body.position = (300, 225)
         # L'objet forme de la balle est créé avec un cercle et associé au corps dynamique
         ball_shape = pymunk.Circle(self.ball1_body, self.ball1_radius)
@@ -108,10 +111,9 @@ class ThreeBodyCanvas(QWidget):
         self.space.add(self.ball1_body, ball_shape)
 
         # --- BOULE 2 -----------------------------------------------
-        mass = 5
         self.ball2_radius = 20
 
-        self.ball2_body = pymunk.Body(mass, pymunk.moment_for_circle(mass, 0, self.ball2_radius))
+        self.ball2_body = pymunk.Body(self.mass2, pymunk.moment_for_circle(self.mass2, 0, self.ball2_radius))
         self.ball2_body.position = (550, 100)
 
         ball2_shape = pymunk.Circle(self.ball2_body, self.ball2_radius)
@@ -122,11 +124,9 @@ class ThreeBodyCanvas(QWidget):
         self.space.add(self.ball2_body, ball2_shape)
 
         # --- BOULE 3 -----------------------------------------------
-
-        mass = 5
         self.ball3_radius = 20
         # L'objet physique de la balle est créé avec un corps dynamique et une forme circulaire
-        self.ball3_body = pymunk.Body(mass, pymunk.moment_for_circle(mass, 0, self.ball3_radius))
+        self.ball3_body = pymunk.Body(self.mass3, pymunk.moment_for_circle(self.mass3, 0, self.ball3_radius))
         self.ball3_body.position = (400, 225)
         # L'objet forme de la balle est créé avec un cercle et associé au corps dynamique
         ball3_shape = pymunk.Circle(self.ball3_body, self.ball3_radius)
