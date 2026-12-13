@@ -145,6 +145,7 @@
      <string>Options</string>
     </property>
     <addaction name="actionModifier_les_param_de_simul"/>
+    <addaction name="actionDispotions_des_corp"/>
    </widget>
    <addaction name="menuOptions"/>
   </widget>
@@ -152,6 +153,11 @@
   <action name="actionModifier_les_param_de_simul">
    <property name="text">
     <string>Paramètres de simulation</string>
+   </property>
+  </action>
+  <action name="actionDispotions_des_corp">
+   <property name="text">
+    <string>Disposition des corps</string>
    </property>
   </action>
  </widget>
