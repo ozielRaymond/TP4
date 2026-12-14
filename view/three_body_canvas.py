@@ -123,40 +123,40 @@ class ThreeBodyCanvas(QWidget):
         self.space.iterations = 30
         self.space.collision_slop = 0.1
 
-        # --- SOL -------------------------------------------------
-        # Segment statique de (0, 50) à (600, 50)
-        ground_y = 5
-
-        # le static_body évite de créer un corps dynamique pour le sol, il est fixe
-        ground_shape = pymunk.Segment(
-            self.space.static_body, (0, ground_y), (self.W, ground_y), 2)
-
-        # ground_shape.elasticity = 0.8
-        # ground_shape.friction = 0.8
-        self.space.add(ground_shape)
-
-        # mur
-        mur_droite = 995
-        mur_gauche = 5
-
-        mur_droite_shape = pymunk.Segment(self.space.static_body, (mur_droite, 5), (mur_droite, 1000), 2)
-        # mur_droite_shape.elasticity = 0.8
-        # mur_droite_shape.friction = 0.8
-        self.space.add(mur_droite_shape)
-
-        mur_gauche_shape = pymunk.Segment(self.space.static_body, (mur_gauche, 5), (mur_gauche, 1000), 2)
-        # mur_gauche_shape.elasticity = 0.8
-        # mur_gauche_shape.friction = 0.8
-        self.space.add(mur_gauche_shape)
+        ## --- SOL -------------------------------------------------
+        ## Segment statique de (0, 50) à (600, 50)
+        #ground_y = 5
+#
+        ## le static_body évite de créer un corps dynamique pour le sol, il est fixe
+        #ground_shape = pymunk.Segment(
+        #    self.space.static_body, (0, ground_y), (self.W, ground_y), 2)
+#
+        ## ground_shape.elasticity = 0.8
+        ## ground_shape.friction = 0.8
+        #self.space.add(ground_shape)
+#
+        ## mur
+        #mur_droite = 995
+        #mur_gauche = 5
+#
+        #mur_droite_shape = pymunk.Segment(self.space.static_body, (mur_droite, 5), (mur_droite, 1000), 2)
+        ## mur_droite_shape.elasticity = 0.8
+        ## mur_droite_shape.friction = 0.8
+        #self.space.add(mur_droite_shape)
+#
+        #mur_gauche_shape = pymunk.Segment(self.space.static_body, (mur_gauche, 5), (mur_gauche, 1000), 2)
+        ## mur_gauche_shape.elasticity = 0.8
+        ## mur_gauche_shape.friction = 0.8
+        #self.space.add(mur_gauche_shape)
 
         # plafond
 
-        plafond_y = 400
+        #plafond_y = 400
 
-        plafond_shape = pymunk.Segment(self.space.static_body, (0, plafond_y), (self.W, plafond_y), 2)
+        #plafond_shape = pymunk.Segment(self.space.static_body, (0, plafond_y), (self.W, plafond_y), 2)
         # plafond_shape.elasticity = 0.8
         # plafond_shape.friction = 0.8
-        self.space.add(plafond_shape)
+        #self.space.add(plafond_shape)
 
         # Utilisation de l'IA pour le calcul des positions et des vitesses initiales pour avoir la figure 8 (orbite de Moore–Chenciner–Montgomery)
         G = 2000000
@@ -314,8 +314,11 @@ class ThreeBodyCanvas(QWidget):
         painter.fillRect(self.rect(), Qt.GlobalColor.black)
 
         # Repère pymunk : origine en bas à gauche, Y vers le haut
-        painter.translate(0, self.H)
-        painter.scale(1, -1)
+        scale = 1
+
+        painter.translate(self.W / 2, self.H / 2)
+        painter.scale(scale, -scale)
+        painter.translate(-self.W / 2, -self.H / 2)
 
         # Améliore l'affichage des diagonales trop pixelisées
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
@@ -336,53 +339,44 @@ class ThreeBodyCanvas(QWidget):
         painter.setPen(Qt.GlobalColor.black)
 
         # --- Dessine le sol ---
-        painter.setBrush(Qt.GlobalColor.gray)
-        painter.drawRect(0, 0, self.W, 5)
+        #painter.setBrush(Qt.GlobalColor.gray)
+        #painter.drawRect(0, 0, self.W, 5)
 
         # dessiner plafond
-        painter.setBrush(Qt.GlobalColor.gray)
-        painter.drawRect(0, 398, self.W, 450)
+        #painter.setBrush(Qt.GlobalColor.gray)
+        #painter.drawRect(0, 398, self.W, 450)
 
         # dessiner mur droit
-        painter.setBrush(Qt.GlobalColor.gray)
-        painter.drawRect(995, 5, 1000, 600)
+        #painter.setBrush(Qt.GlobalColor.gray)
+        #painter.drawRect(995, 5, 1000, 600)
 
-        # dessiner mur gauche
-        painter.setBrush(Qt.GlobalColor.gray)
-        painter.drawRect(0, 0, 5, 1000)
+        ## dessiner mur gauche
+        #painter.setBrush(Qt.GlobalColor.gray)
+        #painter.drawRect(0, 0, 5, 1000)
 
         # --- Dessine la balle ---
+
         center = QPointF(self.ball1_body.position.x, self.ball1_body.position.y)
+
+        rayon_visuel1 = self.ball1_radius * scale
+
         painter.setBrush(Qt.GlobalColor.red)
-        painter.drawEllipse(center, self.ball1_radius, self.ball1_radius)
+        painter.drawEllipse(center, rayon_visuel1, rayon_visuel1)
 
         # --- Dessine la balle 2 ---
         center2 = QPointF(self.ball2_body.position.x, self.ball2_body.position.y)
+
+        rayon_visuel2 = self.ball2_radius * scale
+
         painter.setBrush(Qt.GlobalColor.cyan)
-        painter.drawEllipse(center2, self.ball2_radius, self.ball2_radius)
+        painter.drawEllipse(center2, rayon_visuel2, rayon_visuel2)
 
         # --- Dessine la balle 3 ---
         center3 = QPointF(self.ball3_body.position.x, self.ball3_body.position.y)
+        rayon_visuel3 = self.ball3_radius * scale
+
         painter.setBrush(Qt.GlobalColor.yellow)
-        painter.drawEllipse(center3, self.ball3_radius, self.ball3_radius)
-
-        # --- Décoration rotation (ligne orientée) ---
-        self.draw_radius(painter, self.ball1_body.angle, center, self.ball1_radius)
-        self.draw_radius(painter, self.ball2_body.angle, center2, self.ball2_radius)
-        self.draw_radius(painter, self.ball3_body.angle, center3, self.ball3_radius)
-
-    def draw_radius(self, painter, angle, center: QPointF, radius):
-        # painter.save sauvegarde la position et la rotation actuelles du peintre.
-        painter.save()
-        painter.setPen(Qt.GlobalColor.white)
-        # Autre approche ici, on va déplacer le painter et l'orienter
-        painter.translate(center)
-        painter.rotate(math.degrees(angle))
-        # On dessine dans le nouveau repère
-        painter.drawLine(0, 0, int(radius * 0.8), 0)
-
-        # painter.restore remet le peintre dans son état initial.
-        painter.restore()
+        painter.drawEllipse(center3, rayon_visuel3, rayon_visuel3)
 
     def update_graphs(self):
         position1 = self.ball1_body.position
