@@ -150,6 +150,7 @@
      </property>
      <addaction name="actionAl_atoire"/>
      <addaction name="actionorbite_de_Moore_Chenciner_Montgomery_Demo"/>
+     <addaction name="actionChoisir_Positions"/>
     </widget>
     <addaction name="actionModifier_les_param_de_simul"/>
     <addaction name="menuDisposition_des_corps"/>
@@ -163,13 +164,27 @@
    </property>
   </action>
   <action name="actionAl_atoire">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
    <property name="text">
     <string>Aléatoire</string>
    </property>
   </action>
   <action name="actionorbite_de_Moore_Chenciner_Montgomery_Demo">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
    <property name="text">
     <string>orbite de Moore–Chenciner–Montgomery (Demo)</string>
+   </property>
+  </action>
+  <action name="actionChoisir_Positions">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>Choisir Positions</string>
    </property>
   </action>
  </widget>

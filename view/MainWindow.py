@@ -1,7 +1,7 @@
 import random
 from typing import TYPE_CHECKING
 
-from PyQt6.QtGui import QAction
+from PyQt6.QtGui import QAction, QActionGroup
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import QMainWindow, QVBoxLayout, QWidget, QPushButton, QMenu
 from PyQt6.uic import loadUi
@@ -34,10 +34,24 @@ class MainWindow(QMainWindow):
 
     actionModifier_les_param_de_simul: QAction
     actionorbite_de_Moore_Chenciner_Montgomery_Demo: QAction
+    actionChoisir_Positions: QAction
 
     def __init__(self):
         super().__init__()
         loadUi("view/ui/main_window.ui", self)
+
+        # Création d'un groupe d'actions exclusives
+        self.groupe_disposition = QActionGroup(self)
+
+        self.groupe_disposition.addAction(self.actionAl_atoire)
+        self.groupe_disposition.addAction(
+            self.actionorbite_de_Moore_Chenciner_Montgomery_Demo
+        )
+        self.groupe_disposition.addAction(self.actionChoisir_Positions)
+
+        # Une seule option peut être cochée à la fois
+        self.groupe_disposition.setExclusive(True)
+
         self.simulation = ThreeBodyCanvas()
 
         self.centralLayout.insertWidget(0, self.simulation, alignment=Qt.AlignmentFlag.AlignCenter)
@@ -55,6 +69,9 @@ class MainWindow(QMainWindow):
         if TYPE_CHECKING:
             self.__controller: MainController | None = None
 
+        self.actionChoisir_Positions.setChecked(True)
+        self.simulation.set_deplacement_autorise(True)
+
         self.startButton.setEnabled(True)
         self.clearButton.setEnabled(False)
         self.pauseButton.setEnabled(False)
@@ -62,6 +79,48 @@ class MainWindow(QMainWindow):
         self.actionModifier_les_param_de_simul.triggered.connect(self.open_parametres_simulation)
         self.actionAl_atoire.triggered.connect(self.random_preset)
         self.actionorbite_de_Moore_Chenciner_Montgomery_Demo.triggered.connect(self.orbite_demo)
+        self.actionChoisir_Positions.triggered.connect(self.position_choisis)
+        self.groupe_disposition.triggered.connect(self.changer_mode_disposition)
+
+    def changer_mode_disposition(self, action):
+
+        if action == self.actionChoisir_Positions:
+            self.simulation.set_deplacement_autorise(True)
+
+        else:
+            self.simulation.set_deplacement_autorise(False)
+
+    def position_choisis(self):
+        gravity_factor = 1000000
+
+        random_gravitation = random.randint(gravity_factor, 10 * gravity_factor)
+        self.__controller.set_gravitation(random_gravitation)
+
+        self.__controller.set_mass1(random.randint(1, 10))
+        self.__controller.set_mass2(random.randint(1, 10))
+        self.__controller.set_mass3(random.randint(1, 10))
+
+        random_pos_1 = random.randint(100, 900), random.randint(80, 320)
+        random_pos_2 = random.randint(100, 900), random.randint(80, 320)
+        random_pos_3 = random.randint(100, 900), random.randint(80, 320)
+
+        self.__controller.set_position_1(random_pos_1)
+        self.__controller.set_position_2(random_pos_2)
+        self.__controller.set_position_3(random_pos_3)
+
+        options_vitesse = list(range(0, 10))
+
+        v = options_vitesse[random.randint(0, len(options_vitesse) - 1)]
+
+        # Modifier les signes et normes
+        # Utilisation de l'IA pour le calcul d'un range de vitesse raisonable
+        velocity_1 = (v * 0.46620369, v * 0.43236573)
+        velocity_2 = (v * 0.46620369, v * 0.43236573)
+        velocity_3 = (v * -0.93240737, v * -0.86473146)
+
+        self.__controller.set_veloctiy1(velocity_1)
+        self.__controller.set_veloctiy2(velocity_2)
+        self.__controller.set_veloctiy3(velocity_3)
 
     def orbite_demo(self):
         G = 2000000

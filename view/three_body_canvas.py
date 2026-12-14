@@ -7,7 +7,6 @@ from PyQt6.QtGui import QPainter
 from PyQt6.QtCore import QTimer, Qt, QPointF
 import math
 
-from pymunk import Vec2d
 
 if TYPE_CHECKING:
     from controller.main_controller import MainController  # uniquement pour
@@ -15,10 +14,12 @@ if TYPE_CHECKING:
 
 class ThreeBodyCanvas(QWidget):
 
+
     def __init__(self):
         self.__corps_selectionne = None
         self.__simulation_en_cours = False
         self.__simulation_prete = False
+        self.__deplacement_autorise = True
         super().__init__()
         if TYPE_CHECKING:
             self.__controller: MainController | None
@@ -38,6 +39,9 @@ class ThreeBodyCanvas(QWidget):
         self.trace_boule1 = []
         self.trace_boule2 = []
         self.trace_boule3 = []
+
+    def set_deplacement_autorise(self, autorise):
+        self.__deplacement_autorise = autorise
 
     def commencer_simulation(self):
 
@@ -85,7 +89,7 @@ class ThreeBodyCanvas(QWidget):
 
         # le static_body évite de créer un corps dynamique pour le sol, il est fixe
         ground_shape = pymunk.Segment(
-            self.space.static_body,(0, ground_y),(self.W, ground_y), 2)
+            self.space.static_body, (0, ground_y), (self.W, ground_y), 2)
 
         ground_shape.elasticity = 0.8
         ground_shape.friction = 0.8
@@ -173,6 +177,9 @@ class ThreeBodyCanvas(QWidget):
 
     def mousePressEvent(self, event):
 
+        if not self.__deplacement_autorise:
+            return
+
         if self.__simulation_en_cours:
             return
 
@@ -182,8 +189,7 @@ class ThreeBodyCanvas(QWidget):
             x = event.position().x()
             y = self.H - event.position().y()
 
-
-            boules = [self.ball1_body,self.ball2_body,self.ball3_body]
+            boules = [self.ball1_body, self.ball2_body, self.ball3_body]
 
             for boule in boules:
 
@@ -199,6 +205,8 @@ class ThreeBodyCanvas(QWidget):
                     break
 
     def mouseMoveEvent(self, event):
+        if not self.__deplacement_autorise:
+            return
 
         if self.__simulation_en_cours:
             return
@@ -215,12 +223,14 @@ class ThreeBodyCanvas(QWidget):
 
             self.update()
 
-
-
     def mouseReleaseEvent(self, event):
-        if event.button() == Qt.MouseButton.LeftButton:
-            self.__corps_selectionne = None
+        if not self.__deplacement_autorise:
+            return
 
+        if self.__view.actionAl_atoire or self.__view.actionorbite_de_Moore_Chenciner_Montgomery_Demo == True:
+            pass
+            if event.button() == Qt.MouseButton.LeftButton:
+                self.__corps_selectionne = None
 
     def update_simulation(self):
         dt = 1 / 6000
@@ -246,7 +256,6 @@ class ThreeBodyCanvas(QWidget):
             return
 
         painter = QPainter(self)
-
 
         # Repère pymunk : origine en bas à gauche, Y vers le haut
         painter.translate(0, self.H)
@@ -343,5 +352,5 @@ class ThreeBodyCanvas(QWidget):
             return
 
         self.__controller.appliquer_force(self.ball1_body, self.ball2_body, self.ball3_body, pos1, pos2, pos3,
-                                              distance1, distance2, distance3, direction1, direction2,
-                                              direction3)
+                                          distance1, distance2, distance3, direction1, direction2,
+                                          direction3)
