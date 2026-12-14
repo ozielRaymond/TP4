@@ -100,13 +100,13 @@ class MainWindow(QMainWindow):
         self.__controller.set_mass2(random.randint(1, 10))
         self.__controller.set_mass3(random.randint(1, 10))
 
-        random_pos_1 = random.randint(100, 900), random.randint(80, 320)
-        random_pos_2 = random.randint(100, 900), random.randint(80, 320)
-        random_pos_3 = random.randint(100, 900), random.randint(80, 320)
+        pos_1 = random.randint(100, 900), random.randint(80, 320)
+        pos_2 = random.randint(100, 900), random.randint(80, 320)
+        pos_3 = random.randint(100, 900), random.randint(80, 320)
 
-        self.__controller.set_position_1(random_pos_1)
-        self.__controller.set_position_2(random_pos_2)
-        self.__controller.set_position_3(random_pos_3)
+        self.__controller.set_position_1(pos_1)
+        self.__controller.set_position_2(pos_2)
+        self.__controller.set_position_3(pos_3)
 
         options_vitesse = list(range(0, 10))
 

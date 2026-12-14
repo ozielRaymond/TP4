@@ -20,6 +20,7 @@ class ThreeBodyCanvas(QWidget):
         self.__simulation_en_cours = False
         self.__simulation_prete = False
         self.__deplacement_autorise = True
+        self.__vitesse_avant_deplacement = None
         super().__init__()
         if TYPE_CHECKING:
             self.__controller: MainController | None
@@ -53,6 +54,10 @@ class ThreeBodyCanvas(QWidget):
         self.positon2 = 500 + L * x, 200 - L * y
         self.positon3 = 500, 200
 
+        self.position_initiale1 = self.positon1
+        self.position_initiale2 = self.positon2
+        self.position_initiale3 = self.positon3
+
         self.init_simulation()
 
         self.trace_boule1 = []
@@ -67,14 +72,13 @@ class ThreeBodyCanvas(QWidget):
         if self.__simulation_en_cours:
             return
 
-        self.__simulation_en_cours = False
+        self.__simulation_en_cours = True
 
         self.trace_boule1.clear()
         self.trace_boule2.clear()
         self.trace_boule3.clear()
 
-        self.init_simulation()
-        self.timer = QTimer()
+        self.timer = QTimer(self)
         self.timer.timeout.connect(self.update_simulation)
         self.timer.start(16)
 
@@ -87,8 +91,23 @@ class ThreeBodyCanvas(QWidget):
         self.timer.start()
 
     def clear_simulation(self):
-        self.init_simulation()
+
         self.timer.stop()
+
+        # Remettre les positions initiales
+        self.positon1 = self.position_initiale1
+        self.positon2 = self.position_initiale2
+        self.positon3 = self.position_initiale3
+
+        # Vider les traces
+        self.trace_boule1.clear()
+        self.trace_boule2.clear()
+        self.trace_boule3.clear()
+
+        # Recréer les corps avec les positions initiales
+        self.init_simulation()
+
+        self.update()
 
     def set_controller(self, controller):
         self.__controller = controller
@@ -99,7 +118,6 @@ class ThreeBodyCanvas(QWidget):
 
         # Espace
         self.space = pymunk.Space()
-        # self.space.gravity = (0, -900)
         self.space.damping = 1
 
         # --- SOL -------------------------------------------------
@@ -217,6 +235,8 @@ class ThreeBodyCanvas(QWidget):
                 if distance <= self.ball1_radius:
                     self.__corps_selectionne = boule
 
+                    self.__vitesse_avant_deplacement = boule.velocity
+
                     # Empêche la boule de continuer à bouger
                     boule.velocity = (0, 0)
                     boule.angular_velocity = 0
@@ -243,11 +263,22 @@ class ThreeBodyCanvas(QWidget):
             self.update()
 
     def mouseReleaseEvent(self, event):
+
         if not self.__deplacement_autorise:
             return
 
-            if event.button() == Qt.MouseButton.LeftButton:
+        if event.button() == Qt.MouseButton.LeftButton:
+
+            if self.__corps_selectionne is not None:
+
+                self.positon1 = tuple(self.ball1_body.position)
+                self.positon2 = tuple(self.ball2_body.position)
+                self.positon3 = tuple(self.ball3_body.position)
+
                 self.__corps_selectionne = None
+
+                self.update()
+
 
     def update_simulation(self):
         dt = 1 / 6000
@@ -273,6 +304,8 @@ class ThreeBodyCanvas(QWidget):
             return
 
         painter = QPainter(self)
+        #fond noir
+        painter.fillRect(self.rect(), Qt.GlobalColor.black)
 
         # Repère pymunk : origine en bas à gauche, Y vers le haut
         painter.translate(0, self.H)
@@ -286,11 +319,11 @@ class ThreeBodyCanvas(QWidget):
         for i in range(1, len(self.trace_boule1)):
             painter.drawLine(self.trace_boule1[i - 1], self.trace_boule1[i])
 
-        painter.setPen(Qt.GlobalColor.blue)
+        painter.setPen(Qt.GlobalColor.cyan)
         for i in range(1, len(self.trace_boule2)):
             painter.drawLine(self.trace_boule2[i - 1], self.trace_boule2[i])
 
-        painter.setPen(Qt.GlobalColor.green)
+        painter.setPen(Qt.GlobalColor.yellow)
         for i in range(1, len(self.trace_boule3)):
             painter.drawLine(self.trace_boule3[i - 1], self.trace_boule3[i])
 
@@ -319,12 +352,12 @@ class ThreeBodyCanvas(QWidget):
 
         # --- Dessine la balle 2 ---
         center2 = QPointF(self.ball2_body.position.x, self.ball2_body.position.y)
-        painter.setBrush(Qt.GlobalColor.blue)
+        painter.setBrush(Qt.GlobalColor.cyan)
         painter.drawEllipse(center2, self.ball2_radius, self.ball2_radius)
 
         # --- Dessine la balle 3 ---
         center3 = QPointF(self.ball3_body.position.x, self.ball3_body.position.y)
-        painter.setBrush(Qt.GlobalColor.green)
+        painter.setBrush(Qt.GlobalColor.yellow)
         painter.drawEllipse(center3, self.ball3_radius, self.ball3_radius)
 
         # --- Décoration rotation (ligne orientée) ---
