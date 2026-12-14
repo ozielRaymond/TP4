@@ -12,6 +12,7 @@ les actions set :
 - masses
 
 *Trouver une maniere de normalisér les masses et mettre des masse par défault dans le QDialog
+- Mettre les valeurs cohérentes et raisonables dans le qdialog
 
 2 - Ajuster les boutons pour match les features
 3 - Mettre la simulation le plus réaliste que possible (damping, gravitation, élasticité, friction, etc ...)

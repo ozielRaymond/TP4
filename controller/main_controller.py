@@ -19,22 +19,22 @@ class MainController:
         self.__view.clearButton.clicked.connect(self.clear_simulation)
 
     def set_veloctiy1(self, velocity1):
-        self.__canvas.ball1_body.velocity = velocity1
+        self.__canvas.velocity1 = velocity1
 
     def set_veloctiy2(self, velocity2):
-        self.__canvas.ball2_body.velocity = velocity2
+        self.__canvas.velocity2 = velocity2
 
     def set_veloctiy3(self, velocity3):
-        self.__canvas.ball3_body.velocity = velocity3
+        self.__canvas.velocity3 = velocity3
 
     def set_position_1(self, position):
-        self.__canvas.ball1_body.position = position
+        self.__canvas.positon1 = position
 
     def set_position_2(self, position):
-        self.__canvas.ball2_body.position = position
+        self.__canvas.positon2 = position
 
     def set_position_3(self, position):
-        self.__canvas.ball3_body.position = position
+        self.__canvas.positon3 = position
 
     def get_gravitation(self):
         return self.__model.G
