@@ -60,7 +60,7 @@ class ThreeBodyCanvas(QWidget):
         # Espace
         self.space = pymunk.Space()
         # self.space.gravity = (0, -900)
-        self.space.damping = 0.6
+        self.space.damping = 1
 
         # --- SOL -------------------------------------------------
         # Segment statique de (0, 50) à (600, 50)
@@ -97,16 +97,29 @@ class ThreeBodyCanvas(QWidget):
         plafond_shape.friction = 0.8
         self.space.add(plafond_shape)
 
+        # Utilisation de l'IA pour le calcul des positions et des vitesses initiales pour avoir la figure 8 (orbite de Moore–Chenciner–Montgomery)
+        G = 2000000
+        m = self.mass1  # les trois masses doivent être égales
+        L = 200
+
+        v = math.sqrt(G * m / L)
+
+        x, y = 0.97000436, 0.24308753
+        vx3, vy3 = -0.93240737, -0.86473146
+        vx12, vy12 = 0.46620369, 0.43236573
+
         # --- BOULE 1 -----------------------------------------------
         self.ball1_radius = 20
         # L'objet physique de la balle est créé avec un corps dynamique et une forme circulaire
         self.ball1_body = pymunk.Body(self.mass1, pymunk.moment_for_circle(self.mass1, 0, self.ball1_radius))
-        self.ball1_body.position = (300, 225)
+        self.ball1_body.position = (500 - L * x, 200 + L * y)
+        self.ball1_body.velocity = (v * vx12, v * vy12)
+
         # L'objet forme de la balle est créé avec un cercle et associé au corps dynamique
         ball_shape = pymunk.Circle(self.ball1_body, self.ball1_radius)
         ball_shape.elasticity = 1.05
         ball_shape.friction = 1
-        self.ball1_body.apply_impulse_at_local_point((-1000, -100), (0, -15))
+        # self.ball1_body.apply_impulse_at_local_point((-1000, -100), (0, -15))
 
         self.space.add(self.ball1_body, ball_shape)
 
@@ -114,12 +127,13 @@ class ThreeBodyCanvas(QWidget):
         self.ball2_radius = 20
 
         self.ball2_body = pymunk.Body(self.mass2, pymunk.moment_for_circle(self.mass2, 0, self.ball2_radius))
-        self.ball2_body.position = (550, 100)
+        self.ball2_body.position = (500 + L * x, 200 - L * y)
+        self.ball2_body.velocity = (v * vx12, v * vy12)
 
         ball2_shape = pymunk.Circle(self.ball2_body, self.ball2_radius)
         ball2_shape.elasticity = 1.05
         ball2_shape.friction = 1
-        self.ball2_body.apply_impulse_at_local_point((-1000, -100), (0, -15))
+        # self.ball2_body.apply_impulse_at_local_point((-1000, -100), (0, -15))
 
         self.space.add(self.ball2_body, ball2_shape)
 
@@ -127,22 +141,27 @@ class ThreeBodyCanvas(QWidget):
         self.ball3_radius = 20
         # L'objet physique de la balle est créé avec un corps dynamique et une forme circulaire
         self.ball3_body = pymunk.Body(self.mass3, pymunk.moment_for_circle(self.mass3, 0, self.ball3_radius))
-        self.ball3_body.position = (400, 225)
+        self.ball3_body.position = (500, 200)
+        self.ball3_body.velocity = (v * vx3, v * vy3)
+
         # L'objet forme de la balle est créé avec un cercle et associé au corps dynamique
         ball3_shape = pymunk.Circle(self.ball3_body, self.ball3_radius)
         ball3_shape.elasticity = 1.05
         ball3_shape.friction = 1
-        self.ball3_body.apply_impulse_at_local_point((-1000, -100), (0, -15))
+        # self.ball3_body.apply_impulse_at_local_point((-1000, -100), (0, -15))
 
         self.space.add(self.ball3_body, ball3_shape)
 
         self.__simulation_prete = True
 
     def update_simulation(self):
-        dt = 1 / 60
-        self.force()
+        dt = 1 / 6000
+
+        for i in range(100):
+            self.force()
+            self.space.step(dt)
+
         self.update_graphs()
-        self.space.step(dt)
 
         self.trace_boule1.append(QPointF(self.ball1_body.position.x, self.ball1_body.position.y))
         self.trace_boule2.append(QPointF(self.ball2_body.position.x, self.ball2_body.position.y))
@@ -252,13 +271,9 @@ class ThreeBodyCanvas(QWidget):
         distance2 = direction2.length
         distance3 = direction3.length
 
-
-        distance_influence = 200
-
         if distance1 < 1 or distance2 < 1 or distance3 < 1:
             return
 
-        if distance1 <= distance_influence or distance2 <= distance_influence or distance3 <= distance_influence:
-            self.__controller.appliquer_force(self.ball1_body, self.ball2_body, self.ball3_body, pos1, pos2, pos3,
+        self.__controller.appliquer_force(self.ball1_body, self.ball2_body, self.ball3_body, pos1, pos2, pos3,
                                               distance1, distance2, distance3, direction1, direction2,
                                               direction3)

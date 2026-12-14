@@ -24,7 +24,7 @@ class DialogWindow(QDialog):
         if TYPE_CHECKING:
             self.__controller: MainController | None = None
 
-        self.gravity_factor = 10000000
+        self.gravity_factor = 1000000
 
         self.doubleSpinBoxCorp1.valueChanged.connect(self.horizontalSliderCorp1.setValue)
         self.doubleSpinBoxCorp2.valueChanged.connect(self.horizontalSliderCorp2.setValue)
