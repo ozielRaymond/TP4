@@ -120,6 +120,9 @@ class ThreeBodyCanvas(QWidget):
         self.space = pymunk.Space()
         self.space.damping = 1
 
+        self.space.iterations = 30
+        self.space.collision_slop = 0.1
+
         # --- SOL -------------------------------------------------
         # Segment statique de (0, 50) à (600, 50)
         ground_y = 5
@@ -128,8 +131,8 @@ class ThreeBodyCanvas(QWidget):
         ground_shape = pymunk.Segment(
             self.space.static_body, (0, ground_y), (self.W, ground_y), 2)
 
-        ground_shape.elasticity = 0.8
-        ground_shape.friction = 0.8
+        # ground_shape.elasticity = 0.8
+        # ground_shape.friction = 0.8
         self.space.add(ground_shape)
 
         # mur
@@ -137,13 +140,13 @@ class ThreeBodyCanvas(QWidget):
         mur_gauche = 5
 
         mur_droite_shape = pymunk.Segment(self.space.static_body, (mur_droite, 5), (mur_droite, 1000), 2)
-        mur_droite_shape.elasticity = 0.8
-        mur_droite_shape.friction = 0.8
+        # mur_droite_shape.elasticity = 0.8
+        # mur_droite_shape.friction = 0.8
         self.space.add(mur_droite_shape)
 
         mur_gauche_shape = pymunk.Segment(self.space.static_body, (mur_gauche, 5), (mur_gauche, 1000), 2)
-        mur_gauche_shape.elasticity = 0.8
-        mur_gauche_shape.friction = 0.8
+        # mur_gauche_shape.elasticity = 0.8
+        # mur_gauche_shape.friction = 0.8
         self.space.add(mur_gauche_shape)
 
         # plafond
@@ -151,8 +154,8 @@ class ThreeBodyCanvas(QWidget):
         plafond_y = 400
 
         plafond_shape = pymunk.Segment(self.space.static_body, (0, plafond_y), (self.W, plafond_y), 2)
-        plafond_shape.elasticity = 0.8
-        plafond_shape.friction = 0.8
+        # plafond_shape.elasticity = 0.8
+        # plafond_shape.friction = 0.8
         self.space.add(plafond_shape)
 
         # Utilisation de l'IA pour le calcul des positions et des vitesses initiales pour avoir la figure 8 (orbite de Moore–Chenciner–Montgomery)
@@ -175,8 +178,9 @@ class ThreeBodyCanvas(QWidget):
 
         # L'objet forme de la balle est créé avec un cercle et associé au corps dynamique
         ball_shape = pymunk.Circle(self.ball1_body, self.ball1_radius)
-        ball_shape.elasticity = 1.05
-        ball_shape.friction = 1
+        ball_shape.filter = pymunk.ShapeFilter(group=1)
+        # ball_shape.elasticity = 1.05
+        # ball_shape.friction = 1
         # self.ball1_body.apply_impulse_at_local_point((-1000, -100), (0, -15))
 
         self.space.add(self.ball1_body, ball_shape)
@@ -189,8 +193,9 @@ class ThreeBodyCanvas(QWidget):
         self.ball2_body.velocity = self.velocity2
 
         ball2_shape = pymunk.Circle(self.ball2_body, self.ball2_radius)
-        ball2_shape.elasticity = 1.05
-        ball2_shape.friction = 1
+        ball2_shape.filter = pymunk.ShapeFilter(group=1)
+        # ball2_shape.elasticity = 1.05
+        # ball2_shape.friction = 1
         # self.ball2_body.apply_impulse_at_local_point((-1000, -100), (0, -15))
 
         self.space.add(self.ball2_body, ball2_shape)
@@ -204,8 +209,9 @@ class ThreeBodyCanvas(QWidget):
 
         # L'objet forme de la balle est créé avec un cercle et associé au corps dynamique
         ball3_shape = pymunk.Circle(self.ball3_body, self.ball3_radius)
-        ball3_shape.elasticity = 1.05
-        ball3_shape.friction = 1
+        ball3_shape.filter = pymunk.ShapeFilter(group=1)
+        # ball3_shape.elasticity = 1.05
+        # ball3_shape.friction = 1
         # self.ball3_body.apply_impulse_at_local_point((-1000, -100), (0, -15))
 
         self.space.add(self.ball3_body, ball3_shape)
@@ -397,9 +403,6 @@ class ThreeBodyCanvas(QWidget):
         distance1 = direction1.length
         distance2 = direction2.length
         distance3 = direction3.length
-
-        if distance1 < 1 or distance2 < 1 or distance3 < 1:
-            return
 
         self.__controller.appliquer_force(self.ball1_body, self.ball2_body, self.ball3_body, pos1, pos2, pos3,
                                           distance1, distance2, distance3, direction1, direction2,
