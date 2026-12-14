@@ -195,8 +195,8 @@ class MainWindow(QMainWindow):
         # TODO Modifier les signes et normes
         # Utilisation de l'IA pour le calcul d'un range de vitesse raisonable
         velocity_1 = (random_speed_1X*random_sign_1X, random_speed_1Y*random_sign_1Y)
-        velocity_2 = (random_speed_1X*random_sign_2X, random_speed_1Y*random_sign_2Y)
-        velocity_3 = (random_speed_1X*random_sign_3X, random_speed_1Y*random_sign_3Y)
+        velocity_2 = (random_speed_2X*random_sign_2X, random_speed_2Y*random_sign_2Y)
+        velocity_3 = (random_speed_3X*random_sign_3X, random_speed_3Y*random_sign_3Y)
 
         self.__controller.set_veloctiy1(velocity_1)
         self.__controller.set_veloctiy2(velocity_2)
