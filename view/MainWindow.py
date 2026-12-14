@@ -175,15 +175,28 @@ class MainWindow(QMainWindow):
         self.__controller.set_position_2(random_pos_2)
         self.__controller.set_position_3(random_pos_3)
 
-        options_vitesse = list(range(0, 10))
+        random_speed_1X = random.randint(0, 300)
+        random_speed_2X = random.randint(0, 300)
+        random_speed_3X = random.randint(0, 300)
 
-        v = options_vitesse[random.randint(0, len(options_vitesse) - 1)]
+        random_speed_1Y = random.randint(0, 300)
+        random_speed_2Y = random.randint(0, 300)
+        random_speed_3Y = random.randint(0, 300)
+
+        random_sign_1X = random.randint(0, 1) * 2 - 1
+        random_sign_2X = random.randint(0, 1) * 2 - 1
+        random_sign_3X = random.randint(0, 1) * 2 - 1
+
+        random_sign_1Y = random.randint(0, 1) * 2 - 1
+        random_sign_2Y = random.randint(0, 1) * 2 - 1
+        random_sign_3Y = random.randint(0, 1) * 2 - 1
+
 
         # TODO Modifier les signes et normes
         # Utilisation de l'IA pour le calcul d'un range de vitesse raisonable
-        velocity_1 = (v * 0.46620369, v * 0.43236573)
-        velocity_2 = (v * 0.46620369, v * 0.43236573)
-        velocity_3 = (v * -0.93240737, v * -0.86473146)
+        velocity_1 = (random_speed_1X*random_sign_1X, random_speed_1Y*random_sign_1Y)
+        velocity_2 = (random_speed_1X*random_sign_2X, random_speed_1Y*random_sign_2Y)
+        velocity_3 = (random_speed_1X*random_sign_3X, random_speed_1Y*random_sign_3Y)
 
         self.__controller.set_veloctiy1(velocity_1)
         self.__controller.set_veloctiy2(velocity_2)
