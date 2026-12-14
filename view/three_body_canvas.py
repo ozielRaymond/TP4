@@ -7,6 +7,8 @@ from PyQt6.QtGui import QPainter
 from PyQt6.QtCore import QTimer, Qt, QPointF
 import math
 
+from pymunk import Vec2d
+
 if TYPE_CHECKING:
     from controller.main_controller import MainController  # uniquement pour
 
@@ -14,6 +16,8 @@ if TYPE_CHECKING:
 class ThreeBodyCanvas(QWidget):
 
     def __init__(self):
+        self.__corps_selectionne = None
+        self.__simulation_en_cours = False
         self.__simulation_prete = False
         super().__init__()
         if TYPE_CHECKING:
@@ -36,6 +40,16 @@ class ThreeBodyCanvas(QWidget):
         self.trace_boule3 = []
 
     def commencer_simulation(self):
+
+        if self.__simulation_en_cours:
+            return
+
+        self.__simulation_en_cours = False
+
+        self.trace_boule1.clear()
+        self.trace_boule2.clear()
+        self.trace_boule3.clear()
+
         self.init_simulation()
         self.timer = QTimer()
         self.timer.timeout.connect(self.update_simulation)
@@ -57,6 +71,9 @@ class ThreeBodyCanvas(QWidget):
         self.__controller = controller
 
     def init_simulation(self):
+        self.__simulation_en_cours = False
+        self.__corps_selectionne = None
+
         # Espace
         self.space = pymunk.Space()
         # self.space.gravity = (0, -900)
@@ -153,6 +170,57 @@ class ThreeBodyCanvas(QWidget):
         self.space.add(self.ball3_body, ball3_shape)
 
         self.__simulation_prete = True
+
+    def mousePressEvent(self, event):
+
+        if self.__simulation_en_cours:
+            return
+
+        if event.button() == Qt.MouseButton.LeftButton:
+
+            # Conversion des coordonnées Qt vers Pymunk
+            x = event.position().x()
+            y = self.H - event.position().y()
+
+
+            boules = [self.ball1_body,self.ball2_body,self.ball3_body]
+
+            for boule in boules:
+
+                distance = (boule.position - (x, y)).length
+
+                if distance <= self.ball1_radius:
+                    self.__corps_selectionne = boule
+
+                    # Empêche la boule de continuer à bouger
+                    boule.velocity = (0, 0)
+                    boule.angular_velocity = 0
+
+                    break
+
+    def mouseMoveEvent(self, event):
+
+        if self.__simulation_en_cours:
+            return
+
+        if self.__corps_selectionne is not None:
+            x = event.position().x()
+            y = self.H - event.position().y()
+
+            # Modifier la position de la boule
+            self.__corps_selectionne.position = (x, y)
+
+            # Éviter que la boule conserve une ancienne vitesse
+            self.__corps_selectionne.velocity = (0, 0)
+
+            self.update()
+
+
+
+    def mouseReleaseEvent(self, event):
+        if event.button() == Qt.MouseButton.LeftButton:
+            self.__corps_selectionne = None
+
 
     def update_simulation(self):
         dt = 1 / 6000
