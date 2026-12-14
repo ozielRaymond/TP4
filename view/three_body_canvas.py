@@ -227,8 +227,6 @@ class ThreeBodyCanvas(QWidget):
         if not self.__deplacement_autorise:
             return
 
-        if self.__view.actionAl_atoire or self.__view.actionorbite_de_Moore_Chenciner_Montgomery_Demo == True:
-            pass
             if event.button() == Qt.MouseButton.LeftButton:
                 self.__corps_selectionne = None
 
