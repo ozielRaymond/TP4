@@ -1,22 +1,9 @@
-1 - 1 proposés + une random + à la main (Ajouter les crochets de sélection d'une option)
-
-- Vitesse initiales : Dans un double dpin box
-- G : spin box
-- Masse : spin box
-
-les actions set :
-
-- positions
-- vitesses initiales
-- G
-- masses
-
-*Trouver une maniere de normalisér les masses et mettre des masse par défault dans le QDialog
-- Mettre les valeurs cohérentes et raisonables dans le qdialog
-
-2 - Ajuster les boutons pour match les features
-3 - Mettre la simulation le plus réaliste que possible (damping, gravitation, élasticité, friction, etc ...)
-4 - Modifier les graphiques pour afficher l'énergie cinétique
-5 - Mettre la simulation dans le modele
-6 - Ajustement des gestionnaires d'accès, clean up du code et correction des conventions de nommage
-7 - Documentation
+1 - Corriger encore une fois les vitesse initiales
+2 - Rajouter des dipositions (si possible - 2 autres)
+3 - Modifier logique check unchek cohérent
+4 - Downscale tout et enlever les murs
+5 - Vérifier que la simulation est le plus réaliste que possible (damping, gravitation, élasticité, friction, etc ...)
+6 - Modifier les graphiques pour afficher l'énergie cinétique (Si possible)
+7 - Mettre la simulation dans le modele
+8 - Ajustement des gestionnaires d'accès, clean up du code et correction des conventions de nommage
+9 - Documentation
