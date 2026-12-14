@@ -1,9 +1,11 @@
+import random
 from typing import TYPE_CHECKING
 
 from PyQt6.QtGui import QAction
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import QMainWindow, QVBoxLayout, QWidget, QPushButton, QMenu
 from PyQt6.uic import loadUi
+import math
 
 from view.DialogWindow import DialogWindow
 from view.CanvasCorp import CanvasCorp
@@ -28,8 +30,10 @@ class MainWindow(QMainWindow):
     resumeButton: QPushButton
 
     menuOptions: QMenu
+    actionAl_atoire: QAction
 
     actionModifier_les_param_de_simul: QAction
+    actionorbite_de_Moore_Chenciner_Montgomery_Demo: QAction
 
     def __init__(self):
         super().__init__()
@@ -56,6 +60,73 @@ class MainWindow(QMainWindow):
         self.pauseButton.setEnabled(False)
         self.resumeButton.setEnabled(False)
         self.actionModifier_les_param_de_simul.triggered.connect(self.open_parametres_simulation)
+        self.actionAl_atoire.triggered.connect(self.random_preset)
+        self.actionorbite_de_Moore_Chenciner_Montgomery_Demo.triggered.connect(self.orbite_demo)
+
+    def orbite_demo(self):
+        G = 2000000
+        m = 5  # les trois masses doivent être égales
+        L = 200
+
+        self.__controller.set_gravitation(G)
+
+        self.__controller.set_mass1(m)
+        self.__controller.set_mass2(m)
+        self.__controller.set_mass3(m)
+
+        v = math.sqrt(G * m / L)
+
+        x, y = 0.97000436, 0.24308753
+        vx3, vy3 = -0.93240737, -0.86473146
+        vx12, vy12 = 0.46620369, 0.43236573
+
+        position1 = 500 - L * x, 200 + L * y
+        position2 = 500 + L * x, 200 - L * y
+        position3 = 500, 200
+
+        self.__controller.set_position_1(position1)
+        self.__controller.set_position_2(position2)
+        self.__controller.set_position_3(position3)
+
+        velocity1 = v * vx12, v * vy12
+        velocity2 = v * vx12, v * vy12
+        velocity3 = v * vx3, v * vy3
+
+        self.__controller.set_veloctiy1(velocity1)
+        self.__controller.set_veloctiy2(velocity2)
+        self.__controller.set_veloctiy3(velocity3)
+
+    def random_preset(self):
+        gravity_factor = 1000000
+
+        random_gravitation = random.randint(gravity_factor, 10 * gravity_factor)
+        self.__controller.set_gravitation(random_gravitation)
+
+        self.__controller.set_mass1(random.randint(1, 10))
+        self.__controller.set_mass2(random.randint(1, 10))
+        self.__controller.set_mass3(random.randint(1, 10))
+
+        random_pos_1 = random.randint(100, 900), random.randint(80, 320)
+        random_pos_2 = random.randint(100, 900), random.randint(80, 320)
+        random_pos_3 = random.randint(100, 900), random.randint(80, 320)
+
+        self.__controller.set_position_1(random_pos_1)
+        self.__controller.set_position_2(random_pos_2)
+        self.__controller.set_position_3(random_pos_3)
+
+        options_vitesse = list(range(0, 10))
+
+        v = options_vitesse[random.randint(0, len(options_vitesse) - 1)]
+
+        # Modifier les signes et normes
+        # Utilisation de l'IA pour le calcul d'un range de vitesse raisonable
+        velocity_1 = (v * 0.46620369, v * 0.43236573)
+        velocity_2 = (v * 0.46620369, v * 0.43236573)
+        velocity_3 = (v * -0.93240737, v * -0.86473146)
+
+        self.__controller.set_veloctiy1(velocity_1)
+        self.__controller.set_veloctiy2(velocity_2)
+        self.__controller.set_veloctiy3(velocity_3)
 
     def open_parametres_simulation(self):
         dialog = DialogWindow(self)

@@ -144,8 +144,15 @@
     <property name="title">
      <string>Options</string>
     </property>
+    <widget class="QMenu" name="menuDisposition_des_corps">
+     <property name="title">
+      <string>Disposition des corps</string>
+     </property>
+     <addaction name="actionAl_atoire"/>
+     <addaction name="actionorbite_de_Moore_Chenciner_Montgomery_Demo"/>
+    </widget>
     <addaction name="actionModifier_les_param_de_simul"/>
-    <addaction name="actionDispotions_des_corp"/>
+    <addaction name="menuDisposition_des_corps"/>
    </widget>
    <addaction name="menuOptions"/>
   </widget>
@@ -155,9 +162,14 @@
     <string>Paramètres de simulation</string>
    </property>
   </action>
-  <action name="actionDispotions_des_corp">
+  <action name="actionAl_atoire">
    <property name="text">
-    <string>Disposition des corps</string>
+    <string>Aléatoire</string>
+   </property>
+  </action>
+  <action name="actionorbite_de_Moore_Chenciner_Montgomery_Demo">
+   <property name="text">
+    <string>orbite de Moore–Chenciner–Montgomery (Demo)</string>
    </property>
   </action>
  </widget>

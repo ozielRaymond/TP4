@@ -1,4 +1,4 @@
-1 - Ajouter les prédispositions et leur menu (3 proposés + une random + à la main)
+1 - 1 proposés + une random + à la main (Ajouter les crochets de sélection d'une option)
 2 - Ajuster les boutons pour match les features
 3 - Mettre la simulation le plus réaliste que possible (damping, gravitation, élasticité, friction, etc ...)
 4 - Modifier les graphiques pour afficher l'énergie cinétique
