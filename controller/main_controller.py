@@ -63,6 +63,15 @@ class MainController:
     def set_mass3(self, mass3):
         self.__canvas.mass3 = mass3
 
+    def get_velocity1(self):
+        return self.__canvas.ball1_body.velocity
+
+    def get_velocity2(self):
+        return self.__canvas.ball2_body.velocity
+
+    def get_velocity3(self):
+        return self.__canvas.ball3_body.velocity
+
     def commencer_simulation(self):
         self.__canvas.commencer_simulation()
         self.__view.pauseButton.setEnabled(True)

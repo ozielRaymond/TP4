@@ -106,6 +106,8 @@ class MainWindow(QMainWindow):
         self.__controller.set_mass2(random.randint(1, 10))
         self.__controller.set_mass3(random.randint(1, 10))
 
+        # TODO Fixe les positions
+
         random_pos_1 = random.randint(100, 900), random.randint(80, 320)
         random_pos_2 = random.randint(100, 900), random.randint(80, 320)
         random_pos_3 = random.randint(100, 900), random.randint(80, 320)
@@ -118,7 +120,7 @@ class MainWindow(QMainWindow):
 
         v = options_vitesse[random.randint(0, len(options_vitesse) - 1)]
 
-        # Modifier les signes et normes
+        # TODO Modifier les signes et normes
         # Utilisation de l'IA pour le calcul d'un range de vitesse raisonable
         velocity_1 = (v * 0.46620369, v * 0.43236573)
         velocity_2 = (v * 0.46620369, v * 0.43236573)
