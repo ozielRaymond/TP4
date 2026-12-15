@@ -16,11 +16,13 @@ class ThreeBodyCanvas(QWidget):
 
 
     def __init__(self):
+        self.__decalage_souris = None
         self.__corps_selectionne = None
         self.__simulation_en_cours = False
         self.__simulation_prete = False
         self.__deplacement_autorise = True
         self.__vitesse_avant_deplacement = None
+        self.scale = 0.6
         super().__init__()
         if TYPE_CHECKING:
             self.__controller: MainController | None
@@ -28,7 +30,7 @@ class ThreeBodyCanvas(QWidget):
             self.__controller = None
             self.__cached_three_body_problem = None
 
-        self.W, self.H = 1000, 400
+        self.W, self.H = 1000, 425
         self.setFixedSize(self.W, self.H)
 
         # Utilisation de l'IA pour le calcul des positions et des vitesses initiales pour avoir la figure 8 (orbite de Moore–Chenciner–Montgomery)
@@ -229,8 +231,7 @@ class ThreeBodyCanvas(QWidget):
         if event.button() == Qt.MouseButton.LeftButton:
 
             # Conversion des coordonnées Qt vers Pymunk
-            x = event.position().x()
-            y = self.H - event.position().y()
+            x, y = self.scale_coordonee(event)
 
             boules = [self.ball1_body, self.ball2_body, self.ball3_body]
 
@@ -240,6 +241,11 @@ class ThreeBodyCanvas(QWidget):
 
                 if distance <= self.ball1_radius:
                     self.__corps_selectionne = boule
+
+                    self.__decalage_souris = (
+                        boule.position.x - x,
+                        boule.position.y - y
+                    )
 
                     self.__vitesse_avant_deplacement = boule.velocity
 
@@ -257,8 +263,10 @@ class ThreeBodyCanvas(QWidget):
             return
 
         if self.__corps_selectionne is not None:
-            x = event.position().x()
-            y = self.H - event.position().y()
+            x, y = self.scale_coordonee(event)
+
+            x += self.__decalage_souris[0]
+            y += self.__decalage_souris[1]
 
             # Modifier la position de la boule
             self.__corps_selectionne.position = (x, y)
@@ -283,7 +291,21 @@ class ThreeBodyCanvas(QWidget):
 
                 self.__corps_selectionne = None
 
+                self.__decalage_souris = None
+
                 self.update()
+                
+                
+
+    def scale_coordonee(self, event):
+        x_souris = event.position().x()
+        y_souris = event.position().y()
+
+        x = self.W / 2 + (x_souris - self.W / 2) / self.scale
+
+        y = self.H / 2 - (y_souris - self.H / 2) / self.scale
+
+        return x, y
 
 
     def update_simulation(self):
@@ -314,10 +336,10 @@ class ThreeBodyCanvas(QWidget):
         painter.fillRect(self.rect(), Qt.GlobalColor.black)
 
         # Repère pymunk : origine en bas à gauche, Y vers le haut
-        scale = 1
+
 
         painter.translate(self.W / 2, self.H / 2)
-        painter.scale(scale, -scale)
+        painter.scale(self.scale, -self.scale)
         painter.translate(-self.W / 2, -self.H / 2)
 
         # Améliore l'affichage des diagonales trop pixelisées
@@ -358,7 +380,7 @@ class ThreeBodyCanvas(QWidget):
 
         center = QPointF(self.ball1_body.position.x, self.ball1_body.position.y)
 
-        rayon_visuel1 = self.ball1_radius * scale
+        rayon_visuel1 = self.ball1_radius * self.scale
 
         painter.setBrush(Qt.GlobalColor.red)
         painter.drawEllipse(center, rayon_visuel1, rayon_visuel1)
@@ -366,14 +388,14 @@ class ThreeBodyCanvas(QWidget):
         # --- Dessine la balle 2 ---
         center2 = QPointF(self.ball2_body.position.x, self.ball2_body.position.y)
 
-        rayon_visuel2 = self.ball2_radius * scale
+        rayon_visuel2 = self.ball2_radius * self.scale
 
         painter.setBrush(Qt.GlobalColor.cyan)
         painter.drawEllipse(center2, rayon_visuel2, rayon_visuel2)
 
         # --- Dessine la balle 3 ---
         center3 = QPointF(self.ball3_body.position.x, self.ball3_body.position.y)
-        rayon_visuel3 = self.ball3_radius * scale
+        rayon_visuel3 = self.ball3_radius * self.scale
 
         painter.setBrush(Qt.GlobalColor.yellow)
         painter.drawEllipse(center3, rayon_visuel3, rayon_visuel3)

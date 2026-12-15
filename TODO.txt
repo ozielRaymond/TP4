@@ -1,7 +1,7 @@
 1 - Corriger encore une fois les vitesse initiales
 2 - Rajouter des dipositions (si possible - 2 autres)
 3 - Modifier logique check unchek cohérent (Quand on change la diposition manuel et on reselectionne les vitesse doivent pas etres modifier *et surout pas dans le QDialog)
-4 - Downscale tout et enlever les murs
+4 - (fait) Downscale tout et enlever les murs
 5 - Vérifier que la simulation est le plus réaliste que possible (damping, gravitation, élasticité, friction, etc ...)
 6 - Modifier les graphiques pour afficher l'énergie cinétique (Si possible)
 7 - Mettre la simulation dans le modele

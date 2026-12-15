@@ -57,8 +57,8 @@ class MainWindow(QMainWindow):
         self.centralLayout.insertWidget(0, self.simulation, alignment=Qt.AlignmentFlag.AlignCenter)
 
         self.canvas_corp1 = CanvasCorp("Red")
-        self.canvas_corp2 = CanvasCorp("Blue")
-        self.canvas_corp3 = CanvasCorp("Green")
+        self.canvas_corp2 = CanvasCorp("Cyan")
+        self.canvas_corp3 = CanvasCorp("Yellow")
 
         self.verticalLayoutTab1.addWidget(self.canvas_corp1)
         self.verticalLayoutTab2.addWidget(self.canvas_corp2)
