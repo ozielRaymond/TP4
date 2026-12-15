@@ -69,6 +69,22 @@ class ThreeBodyCanvas(QWidget):
     def set_deplacement_autorise(self, autorise):
         self.__deplacement_autorise = autorise
 
+    def appliquer_disposition(self):
+        # Recrée les corps avec les positions, vitesses et masses actuelles du canvas
+        if self.__simulation_en_cours:
+            return
+
+        self.position_initiale1 = self.positon1
+        self.position_initiale2 = self.positon2
+        self.position_initiale3 = self.positon3
+
+        self.trace_boule1.clear()
+        self.trace_boule2.clear()
+        self.trace_boule3.clear()
+
+        self.init_simulation()
+        self.update()
+
     def commencer_simulation(self):
 
         if self.__simulation_en_cours:
@@ -337,7 +353,6 @@ class ThreeBodyCanvas(QWidget):
 
         # Repère pymunk : origine en bas à gauche, Y vers le haut
 
-
         painter.translate(self.W / 2, self.H / 2)
         painter.scale(self.scale, -self.scale)
         painter.translate(-self.W / 2, -self.H / 2)
@@ -359,22 +374,6 @@ class ThreeBodyCanvas(QWidget):
             painter.drawLine(self.trace_boule3[i - 1], self.trace_boule3[i])
 
         painter.setPen(Qt.GlobalColor.black)
-
-        # --- Dessine le sol ---
-        #painter.setBrush(Qt.GlobalColor.gray)
-        #painter.drawRect(0, 0, self.W, 5)
-
-        # dessiner plafond
-        #painter.setBrush(Qt.GlobalColor.gray)
-        #painter.drawRect(0, 398, self.W, 450)
-
-        # dessiner mur droit
-        #painter.setBrush(Qt.GlobalColor.gray)
-        #painter.drawRect(995, 5, 1000, 600)
-
-        ## dessiner mur gauche
-        #painter.setBrush(Qt.GlobalColor.gray)
-        #painter.drawRect(0, 0, 5, 1000)
 
         # --- Dessine la balle ---
 

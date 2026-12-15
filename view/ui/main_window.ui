@@ -150,6 +150,7 @@
      </property>
      <addaction name="actionAl_atoire"/>
      <addaction name="actionorbite_de_Moore_Chenciner_Montgomery_Demo"/>
+     <addaction name="actionDeux_planetes_orbite"/>
      <addaction name="actionChoisir_Positions"/>
     </widget>
     <addaction name="actionModifier_les_param_de_simul"/>
@@ -177,6 +178,14 @@
    </property>
    <property name="text">
     <string>orbite de Moore–Chenciner–Montgomery (Demo)</string>
+   </property>
+  </action>
+  <action name="actionDeux_planetes_orbite">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>Deux planètes en orbite</string>
    </property>
   </action>
   <action name="actionChoisir_Positions">

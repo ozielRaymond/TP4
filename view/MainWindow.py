@@ -35,6 +35,8 @@ class MainWindow(QMainWindow):
     actionModifier_les_param_de_simul: QAction
     actionorbite_de_Moore_Chenciner_Montgomery_Demo: QAction
     actionChoisir_Positions: QAction
+    actionDeux_planetes_orbite: QAction
+
 
     def __init__(self):
         super().__init__()
@@ -47,7 +49,9 @@ class MainWindow(QMainWindow):
         self.groupe_disposition.addAction(
             self.actionorbite_de_Moore_Chenciner_Montgomery_Demo
         )
+        self.groupe_disposition.addAction(self.actionDeux_planetes_orbite)
         self.groupe_disposition.addAction(self.actionChoisir_Positions)
+
 
         # Une seule option peut être cochée à la fois
         self.groupe_disposition.setExclusive(True)
@@ -79,6 +83,7 @@ class MainWindow(QMainWindow):
         self.actionModifier_les_param_de_simul.triggered.connect(self.open_parametres_simulation)
         self.actionAl_atoire.triggered.connect(self.random_preset)
         self.actionorbite_de_Moore_Chenciner_Montgomery_Demo.triggered.connect(self.orbite_demo)
+        self.actionDeux_planetes_orbite.triggered.connect(self.deux_planetes_orbite)
         self.actionChoisir_Positions.triggered.connect(self.position_choisis)
         self.groupe_disposition.triggered.connect(self.changer_mode_disposition)
 
@@ -154,6 +159,40 @@ class MainWindow(QMainWindow):
         self.__controller.set_veloctiy1(velocity1)
         self.__controller.set_veloctiy2(velocity2)
         self.__controller.set_veloctiy3(velocity3)
+
+    def deux_planetes_orbite(self):
+        # Deux petites boules (rouge et cyan) tournent autour d'une grosse boule centrale (jaune).
+        # Valeurs validées en simulation : les deux orbites restent presque circulaires.
+        G = 1000000
+        masse_centre = 10
+        masse_planete = 0.2
+        centre_x, centre_y = 500, 200
+        rayon_interne = 150
+        rayon_externe = 300
+
+        self.__controller.set_gravitation(G)
+
+        self.__controller.set_mass1(masse_planete)
+        self.__controller.set_mass2(masse_planete)
+        self.__controller.set_mass3(masse_centre)
+
+        # Vitesse circulaire = racine(G * masse de ce qui est à l'intérieur / rayon)
+        v_interne = math.sqrt(G * (masse_centre + masse_planete) / rayon_interne)
+        v_externe = math.sqrt(G * (masse_centre + 2 * masse_planete) / rayon_externe)
+
+        # Vitesse du système (centre + planète interne) pour que la quantité de mouvement totale soit nulle
+        masse_totale = masse_centre + 2 * masse_planete
+        v_systeme = -masse_planete * v_externe / masse_totale
+        v_centre = v_systeme + masse_planete * v_interne / (masse_centre + masse_planete)
+
+        # Planète 1 à gauche, planète 2 à droite, les deux tournent dans le sens antihoraire
+        self.__controller.set_position_1((centre_x - rayon_interne, centre_y))
+        self.__controller.set_position_2((centre_x + rayon_externe, centre_y))
+        self.__controller.set_position_3((centre_x, centre_y))
+
+        self.__controller.set_veloctiy1((0, v_centre - v_interne))
+        self.__controller.set_veloctiy2((0, v_systeme + v_externe))
+        self.__controller.set_veloctiy3((0, v_centre))
 
     def random_preset(self):
         gravity_factor = 1000000

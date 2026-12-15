@@ -6,4 +6,3 @@
 6 - Modifier les graphiques pour afficher l'énergie cinétique (Si possible)
 7 - Mettre la simulation dans le modele
 8 - Ajustement des gestionnaires d'accès, clean up du code et correction des conventions de nommage
-9 - Documentation

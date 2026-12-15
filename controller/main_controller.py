@@ -36,6 +36,9 @@ class MainController:
     def set_position_3(self, position):
         self.__canvas.positon3 = position
 
+    def appliquer_disposition(self):
+        self.__canvas.appliquer_disposition()
+
     def get_gravitation(self):
         return self.__model.G
 
