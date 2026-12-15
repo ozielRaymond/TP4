@@ -23,6 +23,7 @@ class ThreeBodyCanvas(QWidget):
         self.__deplacement_autorise = True
         self.__vitesse_avant_deplacement = None
         self.scale = 0.6
+        self.__boule_a_suivre = None
         super().__init__()
         if TYPE_CHECKING:
             self.__controller: MainController | None
@@ -65,6 +66,22 @@ class ThreeBodyCanvas(QWidget):
         self.trace_boule1 = []
         self.trace_boule2 = []
         self.trace_boule3 = []
+
+    def suivre_boule(self, numero):
+
+        if numero == 1:
+            self.__boule_a_suivre = self.ball1_body
+
+        elif numero == 2:
+            self.__boule_a_suivre = self.ball2_body
+
+        elif numero == 3:
+            self.__boule_a_suivre = self.ball3_body
+
+        else:
+            self.__boule_a_suivre = None
+
+        self.update()
 
     def set_deplacement_autorise(self, autorise):
         self.__deplacement_autorise = autorise
@@ -351,11 +368,19 @@ class ThreeBodyCanvas(QWidget):
         #fond noir
         painter.fillRect(self.rect(), Qt.GlobalColor.black)
 
+        camera_x = self.W / 2
+        camera_y = self.H / 2
+
+        # Si une boule est suivie, déplacer la caméra vers elle
+        if self.__boule_a_suivre is not None:
+            camera_x = self.__boule_a_suivre.position.x
+            camera_y = self.__boule_a_suivre.position.y
+
         # Repère pymunk : origine en bas à gauche, Y vers le haut
 
         painter.translate(self.W / 2, self.H / 2)
         painter.scale(self.scale, -self.scale)
-        painter.translate(-self.W / 2, -self.H / 2)
+        painter.translate(-camera_x, -camera_y)
 
         # Améliore l'affichage des diagonales trop pixelisées
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)

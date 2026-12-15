@@ -3,7 +3,7 @@ from typing import TYPE_CHECKING
 
 from PyQt6.QtGui import QAction, QActionGroup
 from PyQt6.QtCore import Qt
-from PyQt6.QtWidgets import QMainWindow, QVBoxLayout, QWidget, QPushButton, QMenu
+from PyQt6.QtWidgets import QMainWindow, QVBoxLayout, QWidget, QPushButton, QMenu, QComboBox
 from PyQt6.uic import loadUi
 import math
 
@@ -59,6 +59,25 @@ class MainWindow(QMainWindow):
         self.simulation = ThreeBodyCanvas()
 
         self.centralLayout.insertWidget(0, self.simulation, alignment=Qt.AlignmentFlag.AlignCenter)
+
+        self.combo_suivi = QComboBox()
+
+        self.combo_suivi.addItems([
+            "Aucune caméra",
+            "Suivre la boule rouge",
+            "Suivre la boule bleu",
+            "Suivre la boule jaune"
+        ])
+
+        self.centralLayout.insertWidget(
+            1,
+            self.combo_suivi,
+            alignment=Qt.AlignmentFlag.AlignCenter
+        )
+
+        self.combo_suivi.currentIndexChanged.connect(
+            self.simulation.suivre_boule
+        )
 
         self.canvas_corp1 = CanvasCorp("Red")
         self.canvas_corp2 = CanvasCorp("Cyan")
