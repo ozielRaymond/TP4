@@ -1,2 +1,0 @@
-1 - Mettre la simulation dans le modele
-2 - Ajustement des gestionnaires d'accès

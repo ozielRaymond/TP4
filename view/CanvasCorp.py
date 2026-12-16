@@ -15,7 +15,7 @@ class CanvasCorp(QWidget):
         self.sets_cords.clear()
         self.update()
 
-    def plot(self, valeur: float):
+    def plot(self, valeur):
         self.sets_cords.append(valeur)
         self.sets_cords = self.sets_cords[-200:]
         self.update()

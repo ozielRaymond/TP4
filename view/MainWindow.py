@@ -1,14 +1,12 @@
-import random
 from typing import TYPE_CHECKING
 
-from PyQt6.QtGui import QAction, QActionGroup
 from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QAction, QActionGroup
 from PyQt6.QtWidgets import QMainWindow, QVBoxLayout, QWidget, QPushButton, QMenu, QComboBox
 from PyQt6.uic import loadUi
-import math
 
-from view.DialogWindow import DialogWindow
 from view.CanvasCorp import CanvasCorp
+from view.DialogWindow import DialogWindow
 from view.three_body_canvas import ThreeBodyCanvas
 
 if TYPE_CHECKING:
@@ -111,166 +109,17 @@ class MainWindow(QMainWindow):
         else:
             self.simulation.set_deplacement_autorise(False)
 
-    # Utilisation de l'IA pour le calcul des positions et des vitesses initiales pour obtenir le triangle de lagrange
     def triangle_lagrange(self):
-        G = 2000000
-        m = 5
-        l = 200
-        centre_x = 500
-        centre_y = 200
+        self.__controller.charger_disposition("triangle_lagrange")
 
-        self.__controller.set_gravitation(G)
-        self.__controller.set_mass1(m)
-        self.__controller.set_mass2(m)
-        self.__controller.set_mass3(m)
-
-        # Rayon du cercle passant par les sommets du triangle
-        r = l / math.sqrt(3)
-
-        # Vitesse d'une masse sur son orbite circulaire
-        v = math.sqrt(G * m / l)
-        vx = v * math.sqrt(3) / 2
-        vy = v / 2
-
-        # Positions des trois sommets
-        position1 = (centre_x + r, centre_y)
-        position2 = (centre_x - r / 2, centre_y + l / 2)
-        position3 = (centre_x - r / 2, centre_y - l / 2)
-
-        self.__controller.set_position_1(position1)
-        self.__controller.set_position_2(position2)
-        self.__controller.set_position_3(position3)
-
-        # Vitesses tangentielles pour une rotation antihoraire
-        self.__controller.set_velocity1((0, v))
-        self.__controller.set_velocity2((-vx, -vy))
-        self.__controller.set_velocity3((vx, -vy))
-
-        self.__controller.appliquer_disposition()
-
-    # Utilisation de l'IA pour le calcul des positions et des vitesses initiales pour obtenir l'orbite de Moore–Chenciner–Montgomery
     def orbite_demo(self):
-        G = 2000000
-        m = 5  # les trois masses doivent être égales
-        l = 200
-
-        self.__controller.set_gravitation(G)
-
-        self.__controller.set_mass1(m)
-        self.__controller.set_mass2(m)
-        self.__controller.set_mass3(m)
-
-        v = math.sqrt(G * m / l)
-
-        x, y = 0.97000436, 0.24308753
-        vx3, vy3 = -0.93240737, -0.86473146
-        vx12, vy12 = 0.46620369, 0.43236573
-
-        position1 = 500 - l * x, 200 + l * y
-        position2 = 500 + l * x, 200 - l * y
-        position3 = 500, 200
-
-        self.__controller.set_position_1(position1)
-        self.__controller.set_position_2(position2)
-        self.__controller.set_position_3(position3)
-
-        velocity1 = v * vx12, v * vy12
-        velocity2 = v * vx12, v * vy12
-        velocity3 = v * vx3, v * vy3
-
-        self.__controller.set_velocity1(velocity1)
-        self.__controller.set_velocity2(velocity2)
-        self.__controller.set_velocity3(velocity3)
-
-        self.__controller.appliquer_disposition()
+        self.__controller.charger_disposition("orbite_demo")
 
     def deux_planetes_orbite(self):
-        # Deux petites boules (rouge et cyan) tournent autour d'une grosse boule centrale (jaune).
-        # Valeurs validées en simulation : les deux orbites restent presque circulaires.
-        G = 1000000
-        masse_centre = 10
-        masse_planete = 0.2
-        centre_x, centre_y = 500, 200
-        rayon_interne = 150
-        rayon_externe = 300
-
-        self.__controller.set_gravitation(G)
-
-        self.__controller.set_mass1(masse_planete)
-        self.__controller.set_mass2(masse_planete)
-        self.__controller.set_mass3(masse_centre)
-
-        # Vitesse circulaire = racine(G * masse de ce qui est à l'intérieur / rayon)
-        v_interne = math.sqrt(G * (masse_centre + masse_planete) / rayon_interne)
-        v_externe = math.sqrt(G * (masse_centre + 2 * masse_planete) / rayon_externe)
-
-        # Vitesse du système (centre + planète interne) pour que la quantité de mouvement totale soit nulle
-        masse_totale = masse_centre + 2 * masse_planete
-        v_systeme = -masse_planete * v_externe / masse_totale
-        v_centre = v_systeme + masse_planete * v_interne / (masse_centre + masse_planete)
-
-        # Planète 1 à gauche, planète 2 à droite, les deux tournent dans le sens antihoraire
-        self.__controller.set_position_1((centre_x - rayon_interne, centre_y))
-        self.__controller.set_position_2((centre_x + rayon_externe, centre_y))
-        self.__controller.set_position_3((centre_x, centre_y))
-
-        self.__controller.set_velocity1((0, v_centre - v_interne))
-        self.__controller.set_velocity2((0, v_systeme + v_externe))
-        self.__controller.set_velocity3((0, v_centre))
-
-        self.__controller.appliquer_disposition()
+        self.__controller.charger_disposition("deux_planetes")
 
     def random_preset(self):
-        gravity_factor = 1000000
-
-        random_gravitation = random.randint(gravity_factor, 10 * gravity_factor)
-        self.__controller.set_gravitation(random_gravitation)
-
-        self.__controller.set_mass1(random.randint(1, 10))
-        self.__controller.set_mass2(random.randint(1, 10))
-        self.__controller.set_mass3(random.randint(1, 10))
-
-        random_pos_1 = (random.randint(100, 900), random.randint(80, 320))
-
-        while True:
-            random_pos_2 = (random.randint(100, 900), random.randint(80, 320))
-            if math.dist(random_pos_1, random_pos_2) >= 100:
-                break
-
-        while True:
-            random_pos_3 = (random.randint(100, 900), random.randint(80, 320))
-            if math.dist(random_pos_3, random_pos_1) >= 100 and math.dist(random_pos_3, random_pos_2) >= 100:
-                break
-
-        self.__controller.set_position_1(random_pos_1)
-        self.__controller.set_position_2(random_pos_2)
-        self.__controller.set_position_3(random_pos_3)
-
-        random_speed_1x = random.randint(0, 300)
-        random_speed_2x = random.randint(0, 300)
-        random_speed_3x = random.randint(0, 300)
-
-        random_speed_1y = random.randint(0, 300)
-        random_speed_2y = random.randint(0, 300)
-        random_speed_3y = random.randint(0, 300)
-
-        random_sign_1x = random.randint(0, 1) * 2 - 1
-        random_sign_2x = random.randint(0, 1) * 2 - 1
-        random_sign_3x = random.randint(0, 1) * 2 - 1
-
-        random_sign_1y = random.randint(0, 1) * 2 - 1
-        random_sign_2y = random.randint(0, 1) * 2 - 1
-        random_sign_3y = random.randint(0, 1) * 2 - 1
-
-        velocity_1 = (random_speed_1x * random_sign_1x, random_speed_1y * random_sign_1y)
-        velocity_2 = (random_speed_2x * random_sign_2x, random_speed_2y * random_sign_2y)
-        velocity_3 = (random_speed_3x * random_sign_3x, random_speed_3y * random_sign_3y)
-
-        self.__controller.set_velocity1(velocity_1)
-        self.__controller.set_velocity2(velocity_2)
-        self.__controller.set_velocity3(velocity_3)
-
-        self.__controller.appliquer_disposition()
+        self.__controller.charger_disposition("aleatoire")
 
     def open_parametres_simulation(self):
         dialog = DialogWindow(self)

@@ -1,14 +1,12 @@
 from typing import TYPE_CHECKING
 
-import pymunk
-
 from PyQt6.QtWidgets import QWidget
 from PyQt6.QtGui import QPainter
 from PyQt6.QtCore import QTimer, Qt, QPointF
-import math
 
 if TYPE_CHECKING:
-    from controller.main_controller import MainController  # uniquement pour
+    from controller.main_controller import MainController
+    from model.three_body_model import ThreeBodyModel
 
 
 class ThreeBodyCanvas(QWidget):
@@ -21,46 +19,20 @@ class ThreeBodyCanvas(QWidget):
         self.__deplacement_autorise = True
         self.__vitesse_avant_deplacement = None
         self.__vitesse_angulaire_avant_deplacement = None
+
         self.scale = 0.6
         self.__boule_a_suivre = 0
+
         super().__init__()
+
         if TYPE_CHECKING:
             self.__controller: MainController | None
-
+            self.__model: ThreeBodyModel | None
             self.__controller = None
-            self.__cached_three_body_problem = None
+            self.__model = None
 
         self.W, self.H = 1000, 425
         self.setFixedSize(self.W, self.H)
-
-        # Utilisation de l'IA pour le calcul des positions et des vitesses initiales pour avoir la figure 8 (orbite de Moore–Chenciner–Montgomery)
-        G = 2000000
-        m = 5
-        l = 200
-
-        v = math.sqrt(G * m / l)
-
-        x, y = 0.97000436, 0.24308753
-        vx3, vy3 = -0.93240737, -0.86473146
-        vx12, vy12 = 0.46620369, 0.43236573
-
-        self.mass1 = 5
-        self.mass2 = 5
-        self.mass3 = 5
-
-        self.velocity1 = v * vx12, v * vy12
-        self.velocity2 = v * vx12, v * vy12
-        self.velocity3 = v * vx3, v * vy3
-
-        self.positon1 = 500 - l * x, 200 + l * y
-        self.positon2 = 500 + l * x, 200 - l * y
-        self.positon3 = 500, 200
-
-        self.position_initiale1 = self.positon1
-        self.position_initiale2 = self.positon2
-        self.position_initiale3 = self.positon3
-
-        self.init_simulation()
 
         self.trace_boule1 = []
         self.trace_boule2 = []
@@ -78,15 +50,16 @@ class ThreeBodyCanvas(QWidget):
         if self.__simulation_en_cours:
             return
 
-        self.position_initiale1 = self.positon1
-        self.position_initiale2 = self.positon2
-        self.position_initiale3 = self.positon3
+        self.__model.position_initiale1 = self.__model.positon1
+        self.__model.position_initiale2 = self.__model.positon2
+        self.__model.position_initiale3 = self.__model.positon3
 
         self.trace_boule1.clear()
         self.trace_boule2.clear()
         self.trace_boule3.clear()
 
-        self.init_simulation()
+        self.__model.init_simulation()
+        self.__simulation_prete = self.__model.simulation_prete
         self.update()
 
     def commencer_simulation(self):
@@ -115,11 +88,13 @@ class ThreeBodyCanvas(QWidget):
     def clear_simulation(self):
 
         self.timer.stop()
+        self.__simulation_en_cours = False
+        self.__corps_selectionne = None
 
         # Remettre les positions initiales
-        self.positon1 = self.position_initiale1
-        self.positon2 = self.position_initiale2
-        self.positon3 = self.position_initiale3
+        self.__model.positon1 = self.__model.position_initiale1
+        self.__model.positon2 = self.__model.position_initiale2
+        self.__model.positon3 = self.__model.position_initiale3
 
         # Vider les traces
         self.trace_boule1.clear()
@@ -127,74 +102,17 @@ class ThreeBodyCanvas(QWidget):
         self.trace_boule3.clear()
 
         # Recréer les corps avec les positions initiales
-        self.init_simulation()
+        self.__model.init_simulation()
+        self.__simulation_prete = self.__model.simulation_prete
 
         self.update()
 
     def set_controller(self, controller):
         self.__controller = controller
 
-    def init_simulation(self):
-        self.__simulation_en_cours = False
-        self.__corps_selectionne = None
-
-        # Espace
-        self.space = pymunk.Space()
-        self.space.damping = 1
-
-        self.space.iterations = 30
-        self.space.collision_slop = 0.1
-
-        # Utilisation de l'IA pour le calcul des positions et des vitesses initiales pour avoir la figure 8 (orbite de Moore–Chenciner–Montgomery)
-        G = 2000000
-        m = self.mass1  # les trois masses doivent être égales
-        l = 200
-
-        v = math.sqrt(G * m / l)
-
-        x, y = 0.97000436, 0.24308753
-        vx3, vy3 = -0.93240737, -0.86473146
-        vx12, vy12 = 0.46620369, 0.43236573
-
-        # --- BOULE 1 -----------------------------------------------
-        self.ball1_radius = 20
-        # l'objet physique de la balle est créé avec un corps dynamique et une forme circulaire
-        self.ball1_body = pymunk.Body(self.mass1, pymunk.moment_for_circle(self.mass1, 0, self.ball1_radius))
-        self.ball1_body.position = self.positon1
-        self.ball1_body.velocity = self.velocity1
-
-        # l'objet forme de la balle est créé avec un cercle et associé au corps dynamique
-        ball_shape = pymunk.Circle(self.ball1_body, self.ball1_radius)
-        ball_shape.filter = pymunk.ShapeFilter(group=1)
-
-        self.space.add(self.ball1_body, ball_shape)
-
-        # --- BOULE 2 -----------------------------------------------
-        self.ball2_radius = 20
-
-        self.ball2_body = pymunk.Body(self.mass2, pymunk.moment_for_circle(self.mass2, 0, self.ball2_radius))
-        self.ball2_body.position = self.positon2
-        self.ball2_body.velocity = self.velocity2
-
-        ball2_shape = pymunk.Circle(self.ball2_body, self.ball2_radius)
-        ball2_shape.filter = pymunk.ShapeFilter(group=1)
-
-        self.space.add(self.ball2_body, ball2_shape)
-
-        # --- BOULE 3 -----------------------------------------------
-        self.ball3_radius = 20
-        # l'objet physique de la balle est créé avec un corps dynamique et une forme circulaire
-        self.ball3_body = pymunk.Body(self.mass3, pymunk.moment_for_circle(self.mass3, 0, self.ball3_radius))
-        self.ball3_body.position = self.positon3
-        self.ball3_body.velocity = self.velocity3
-
-        # l'objet forme de la balle est créé avec un cercle et associé au corps dynamique
-        ball3_shape = pymunk.Circle(self.ball3_body, self.ball3_radius)
-        ball3_shape.filter = pymunk.ShapeFilter(group=1)
-
-        self.space.add(self.ball3_body, ball3_shape)
-
-        self.__simulation_prete = True
+    def set_model(self, model):
+        self.__model = model
+        self.__simulation_prete = model.simulation_prete
 
     def mousePressEvent(self, event):
 
@@ -209,13 +127,13 @@ class ThreeBodyCanvas(QWidget):
             # Conversion des coordonnées Qt vers Pymunk
             x, y = self.scale_coordonee(event)
 
-            boules = [self.ball1_body, self.ball2_body, self.ball3_body]
+            boules = [self.__model.ball1_body, self.__model.ball2_body, self.__model.ball3_body]
 
             for boule in boules:
 
                 distance = (boule.position - (x, y)).length
 
-                if distance <= self.ball1_radius:
+                if distance <= self.__model.ball1_radius:
                     self.__corps_selectionne = boule
 
                     self.__decalage_souris = (
@@ -262,13 +180,13 @@ class ThreeBodyCanvas(QWidget):
 
             if self.__corps_selectionne is not None:
 
-                self.positon1 = tuple(self.ball1_body.position)
-                self.positon2 = tuple(self.ball2_body.position)
-                self.positon3 = tuple(self.ball3_body.position)
+                self.__model.positon1 = tuple(self.__model.ball1_body.position)
+                self.__model.positon2 = tuple(self.__model.ball2_body.position)
+                self.__model.positon3 = tuple(self.__model.ball3_body.position)
 
-                self.position_initiale1 = self.positon1
-                self.position_initiale2 = self.positon2
-                self.position_initiale3 = self.positon3
+                self.__model.position_initiale1 = self.__model.positon1
+                self.__model.position_initiale2 = self.__model.positon2
+                self.__model.position_initiale3 = self.__model.positon3
 
                 if self.__vitesse_avant_deplacement is not None:
                     self.__corps_selectionne.velocity = self.__vitesse_avant_deplacement
@@ -297,13 +215,13 @@ class ThreeBodyCanvas(QWidget):
 
         for i in range(100):
             self.force()
-            self.space.step(dt)
+            self.__model.space.step(dt)
 
         self.update_graphs()
 
-        self.trace_boule1.append(QPointF(self.ball1_body.position.x, self.ball1_body.position.y))
-        self.trace_boule2.append(QPointF(self.ball2_body.position.x, self.ball2_body.position.y))
-        self.trace_boule3.append(QPointF(self.ball3_body.position.x, self.ball3_body.position.y))
+        self.trace_boule1.append(QPointF(self.__model.ball1_body.position.x, self.__model.ball1_body.position.y))
+        self.trace_boule2.append(QPointF(self.__model.ball2_body.position.x, self.__model.ball2_body.position.y))
+        self.trace_boule3.append(QPointF(self.__model.ball3_body.position.x, self.__model.ball3_body.position.y))
 
         self.trace_boule1 = self.trace_boule1[-80:]
         self.trace_boule2 = self.trace_boule2[-80:]
@@ -326,11 +244,11 @@ class ThreeBodyCanvas(QWidget):
         boule_suivie = None
 
         if self.__boule_a_suivre == 1:
-            boule_suivie = self.ball1_body
+            boule_suivie = self.__model.ball1_body
         elif self.__boule_a_suivre == 2:
-            boule_suivie = self.ball2_body
+            boule_suivie = self.__model.ball2_body
         elif self.__boule_a_suivre == 3:
-            boule_suivie = self.ball3_body
+            boule_suivie = self.__model.ball3_body
 
         if boule_suivie is not None:
             camera_x = boule_suivie.position.x
@@ -360,39 +278,43 @@ class ThreeBodyCanvas(QWidget):
         painter.setPen(Qt.GlobalColor.black)
 
         # --- Dessine la balle ---
-        center = QPointF(self.ball1_body.position.x, self.ball1_body.position.y)
+        center = QPointF(self.__model.ball1_body.position.x, self.__model.ball1_body.position.y)
 
-        rayon_visuel1 = self.ball1_radius * self.scale
+        rayon_visuel1 = self.__model.ball1_radius * self.scale
 
         painter.setBrush(Qt.GlobalColor.red)
         painter.drawEllipse(center, rayon_visuel1, rayon_visuel1)
 
         # --- Dessine la balle 2 ---
-        center2 = QPointF(self.ball2_body.position.x, self.ball2_body.position.y)
+        center2 = QPointF(self.__model.ball2_body.position.x, self.__model.ball2_body.position.y)
 
-        rayon_visuel2 = self.ball2_radius * self.scale
+        rayon_visuel2 = self.__model.ball2_radius * self.scale
 
         painter.setBrush(Qt.GlobalColor.cyan)
         painter.drawEllipse(center2, rayon_visuel2, rayon_visuel2)
 
         # --- Dessine la balle 3 ---
-        center3 = QPointF(self.ball3_body.position.x, self.ball3_body.position.y)
-        rayon_visuel3 = self.ball3_radius * self.scale
+        center3 = QPointF(self.__model.ball3_body.position.x, self.__model.ball3_body.position.y)
+
+        rayon_visuel3 = self.__model.ball3_radius * self.scale
 
         painter.setBrush(Qt.GlobalColor.yellow)
         painter.drawEllipse(center3, rayon_visuel3, rayon_visuel3)
 
     def update_graphs(self):
-        ec1 = 0.5 * self.ball1_body.mass * (self.ball1_body.velocity.x ** 2 + self.ball1_body.velocity.y ** 2)
-        ec2 = 0.5 * self.ball2_body.mass * (self.ball2_body.velocity.x ** 2 + self.ball2_body.velocity.y ** 2)
-        ec3 = 0.5 * self.ball3_body.mass * (self.ball3_body.velocity.x ** 2 + self.ball3_body.velocity.y ** 2)
+        ec1 = 0.5 * self.__model.ball1_body.mass * (
+                    self.__model.ball1_body.velocity.x ** 2 + self.__model.ball1_body.velocity.y ** 2)
+        ec2 = 0.5 * self.__model.ball2_body.mass * (
+                    self.__model.ball2_body.velocity.x ** 2 + self.__model.ball2_body.velocity.y ** 2)
+        ec3 = 0.5 * self.__model.ball3_body.mass * (
+                    self.__model.ball3_body.velocity.x ** 2 + self.__model.ball3_body.velocity.y ** 2)
 
         self.__controller.modify_graph(ec1, ec2, ec3)
 
     def force(self):
-        pos1 = self.ball1_body.position
-        pos2 = self.ball2_body.position
-        pos3 = self.ball3_body.position
+        pos1 = self.__model.ball1_body.position
+        pos2 = self.__model.ball2_body.position
+        pos3 = self.__model.ball3_body.position
 
         direction1 = pos2 - pos1
         direction2 = pos3 - pos1
@@ -403,7 +325,7 @@ class ThreeBodyCanvas(QWidget):
         distance3 = direction3.length
 
         self.__controller.appliquer_force(
-            self.ball1_body, self.ball2_body, self.ball3_body, pos1, pos2, pos3,
+            self.__model.ball1_body, self.__model.ball2_body, self.__model.ball3_body, pos1, pos2, pos3,
             distance1, distance2, distance3, direction1, direction2,
             direction3
         )
