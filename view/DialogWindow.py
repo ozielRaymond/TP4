@@ -1,4 +1,4 @@
-from PyQt6.QtWidgets import QDialog, QSpinBox, QSlider, QDoubleSpinBox
+from PyQt6.QtWidgets import QDialog, QSpinBox, QDoubleSpinBox
 from PyQt6.uic import loadUi
 from typing import TYPE_CHECKING
 
@@ -7,15 +7,10 @@ if TYPE_CHECKING:
 
 
 class DialogWindow(QDialog):
-    doubleSpinBoxCorp1: QSpinBox
-    doubleSpinBoxCorp2: QSpinBox
-    doubleSpinBoxCorp3: QSpinBox
+    doubleSpinBoxCorp1: QDoubleSpinBox
+    doubleSpinBoxCorp2: QDoubleSpinBox
+    doubleSpinBoxCorp3: QDoubleSpinBox
     doubleSpinBoxConstanteGravitationnelle: QSpinBox
-
-    horizontalSliderCorp1: QSlider
-    horizontalSliderCorp2: QSlider
-    horizontalSliderCorp3: QSlider
-    horizontalSliderConstanteGravitationnelle: QSlider
 
     doubleSpinBox1X : QDoubleSpinBox
     doubleSpinBox2X : QDoubleSpinBox
@@ -35,18 +30,6 @@ class DialogWindow(QDialog):
 
         self.gravity_factor = 1000000
 
-        self.doubleSpinBoxCorp1.valueChanged.connect(self.horizontalSliderCorp1.setValue)
-        self.doubleSpinBoxCorp2.valueChanged.connect(self.horizontalSliderCorp2.setValue)
-        self.doubleSpinBoxCorp3.valueChanged.connect(self.horizontalSliderCorp3.setValue)
-
-        self.doubleSpinBoxConstanteGravitationnelle.valueChanged.connect(self.horizontalSliderConstanteGravitationnelle.setValue)
-
-        self.horizontalSliderCorp1.valueChanged.connect(self.doubleSpinBoxCorp1.setValue)
-        self.horizontalSliderCorp2.valueChanged.connect(self.doubleSpinBoxCorp2.setValue)
-        self.horizontalSliderCorp3.valueChanged.connect(self.doubleSpinBoxCorp3.setValue)
-
-        self.horizontalSliderConstanteGravitationnelle.valueChanged.connect(self.doubleSpinBoxConstanteGravitationnelle.setValue)
-
         self.accepted.connect(self.set_valeurs)
 
     def set_valeurs(self):
@@ -65,17 +48,31 @@ class DialogWindow(QDialog):
 
         self.__controller.set_gravitation(self.doubleSpinBoxConstanteGravitationnelle.value()*self.gravity_factor)
 
+        self.__controller.appliquer_disposition()
+
     def set_controller(self, controller):
         self.__controller = controller
 
     def init_valeurs(self):
-        self.doubleSpinBox1X.setRange(-300, 300)
-        self.doubleSpinBox2X.setRange(-300, 300)
-        self.doubleSpinBox3X.setRange(-300, 300)
+        self.doubleSpinBoxCorp1.setDecimals(2)
+        self.doubleSpinBoxCorp2.setDecimals(2)
+        self.doubleSpinBoxCorp3.setDecimals(2)
 
-        self.doubleSpinBox1Y.setRange(-300, 300)
-        self.doubleSpinBox2Y.setRange(-300, 300)
-        self.doubleSpinBox3Y.setRange(-300, 300)
+        self.doubleSpinBoxCorp1.setRange(0.05, 10)
+        self.doubleSpinBoxCorp2.setRange(0.05, 10)
+        self.doubleSpinBoxCorp3.setRange(0.05, 10)
+
+        self.doubleSpinBoxCorp1.setSingleStep(0.1)
+        self.doubleSpinBoxCorp2.setSingleStep(0.1)
+        self.doubleSpinBoxCorp3.setSingleStep(0.1)
+
+        self.doubleSpinBox1X.setRange(-1000, 1000)
+        self.doubleSpinBox2X.setRange(-1000, 1000)
+        self.doubleSpinBox3X.setRange(-1000, 1000)
+
+        self.doubleSpinBox1Y.setRange(-1000, 1000)
+        self.doubleSpinBox2Y.setRange(-1000, 1000)
+        self.doubleSpinBox3Y.setRange(-1000, 1000)
 
         self.doubleSpinBox1X.setSingleStep(0.1)
         self.doubleSpinBox2X.setSingleStep(0.1)
@@ -105,14 +102,8 @@ class DialogWindow(QDialog):
         self.doubleSpinBox2Y.setValue(velocity2[1])
         self.doubleSpinBox3Y.setValue(velocity3[1])
 
-
-        self.doubleSpinBoxConstanteGravitationnelle.setRange(0, 10)
-        self.horizontalSliderConstanteGravitationnelle.setRange(0, 10)
-        self.horizontalSliderConstanteGravitationnelle.setSingleStep(1)
-
+        self.doubleSpinBoxConstanteGravitationnelle.setRange(1, 10)
         self.doubleSpinBoxConstanteGravitationnelle.setValue(int(self.__controller.get_gravitation()/self.gravity_factor))
-        self.horizontalSliderConstanteGravitationnelle.setValue(int(self.__controller.get_gravitation()/self.gravity_factor))
-
 
         self.doubleSpinBoxCorp1.setRange(0, 10)
         self.doubleSpinBoxCorp2.setRange(0, 10)
@@ -121,15 +112,3 @@ class DialogWindow(QDialog):
         self.doubleSpinBoxCorp1.setValue(self.__controller.get_mass1())
         self.doubleSpinBoxCorp2.setValue(self.__controller.get_mass2())
         self.doubleSpinBoxCorp3.setValue(self.__controller.get_mass3())
-
-        self.horizontalSliderCorp1.setRange(0, 10)
-        self.horizontalSliderCorp1.setSingleStep(1)
-        self.horizontalSliderCorp1.setValue(self.__controller.get_mass1())
-
-        self.horizontalSliderCorp2.setRange(0, 10)
-        self.horizontalSliderCorp2.setSingleStep(1)
-        self.horizontalSliderCorp2.setValue(self.__controller.get_mass2())
-
-        self.horizontalSliderCorp3.setRange(0, 10)
-        self.horizontalSliderCorp3.setSingleStep(1)
-        self.horizontalSliderCorp3.setValue(self.__controller.get_mass3())

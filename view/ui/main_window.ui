@@ -198,6 +198,9 @@
    </property>
   </action>
   <action name="actionTriangle_de_lagrange">
+      <property name="checkable">
+  <bool>true</bool>
+      </property>
    <property name="text">
     <string>Triangle de lagrange</string>
    </property>
