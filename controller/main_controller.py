@@ -18,13 +18,13 @@ class MainController:
         self.__view.resumeButton.clicked.connect(self.resume_simulation)
         self.__view.clearButton.clicked.connect(self.clear_simulation)
 
-    def set_veloctiy1(self, velocity1):
+    def set_velocity1(self, velocity1):
         self.__canvas.velocity1 = velocity1
 
-    def set_veloctiy2(self, velocity2):
+    def set_velocity2(self, velocity2):
         self.__canvas.velocity2 = velocity2
 
-    def set_veloctiy3(self, velocity3):
+    def set_velocity3(self, velocity3):
         self.__canvas.velocity3 = velocity3
 
     def set_position_1(self, position):

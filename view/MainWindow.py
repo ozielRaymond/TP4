@@ -45,9 +45,7 @@ class MainWindow(QMainWindow):
         self.groupe_disposition = QActionGroup(self)
 
         self.groupe_disposition.addAction(self.actionAl_atoire)
-        self.groupe_disposition.addAction(
-            self.actionorbite_de_Moore_Chenciner_Montgomery_Demo
-        )
+        self.groupe_disposition.addAction(self.actionorbite_de_Moore_Chenciner_Montgomery_Demo)
         self.groupe_disposition.addAction(self.actionDeux_planetes_orbite)
         self.groupe_disposition.addAction(self.actionChoisir_Positions)
         self.groupe_disposition.addAction(self.actionTriangle_de_lagrange)
@@ -117,7 +115,7 @@ class MainWindow(QMainWindow):
     def triangle_lagrange(self):
         G = 2000000
         m = 5
-        L = 200
+        l = 200
         centre_x = 500
         centre_y = 200
 
@@ -127,26 +125,26 @@ class MainWindow(QMainWindow):
         self.__controller.set_mass3(m)
 
         # Rayon du cercle passant par les sommets du triangle
-        R = L / math.sqrt(3)
+        r = l / math.sqrt(3)
 
         # Vitesse d'une masse sur son orbite circulaire
-        v = math.sqrt(G * m / L)
+        v = math.sqrt(G * m / l)
         vx = v * math.sqrt(3) / 2
         vy = v / 2
 
         # Positions des trois sommets
-        position1 = (centre_x + R, centre_y)
-        position2 = (centre_x - R / 2, centre_y + L / 2)
-        position3 = (centre_x - R / 2, centre_y - L / 2)
+        position1 = (centre_x + r, centre_y)
+        position2 = (centre_x - r / 2, centre_y + l / 2)
+        position3 = (centre_x - r / 2, centre_y - l / 2)
 
         self.__controller.set_position_1(position1)
         self.__controller.set_position_2(position2)
         self.__controller.set_position_3(position3)
 
         # Vitesses tangentielles pour une rotation antihoraire
-        self.__controller.set_veloctiy1((0, v))
-        self.__controller.set_veloctiy2((-vx, -vy))
-        self.__controller.set_veloctiy3((vx, -vy))
+        self.__controller.set_velocity1((0, v))
+        self.__controller.set_velocity2((-vx, -vy))
+        self.__controller.set_velocity3((vx, -vy))
 
         self.__controller.appliquer_disposition()
 
@@ -154,7 +152,7 @@ class MainWindow(QMainWindow):
     def orbite_demo(self):
         G = 2000000
         m = 5  # les trois masses doivent être égales
-        L = 200
+        l = 200
 
         self.__controller.set_gravitation(G)
 
@@ -162,14 +160,14 @@ class MainWindow(QMainWindow):
         self.__controller.set_mass2(m)
         self.__controller.set_mass3(m)
 
-        v = math.sqrt(G * m / L)
+        v = math.sqrt(G * m / l)
 
         x, y = 0.97000436, 0.24308753
         vx3, vy3 = -0.93240737, -0.86473146
         vx12, vy12 = 0.46620369, 0.43236573
 
-        position1 = 500 - L * x, 200 + L * y
-        position2 = 500 + L * x, 200 - L * y
+        position1 = 500 - l * x, 200 + l * y
+        position2 = 500 + l * x, 200 - l * y
         position3 = 500, 200
 
         self.__controller.set_position_1(position1)
@@ -180,9 +178,9 @@ class MainWindow(QMainWindow):
         velocity2 = v * vx12, v * vy12
         velocity3 = v * vx3, v * vy3
 
-        self.__controller.set_veloctiy1(velocity1)
-        self.__controller.set_veloctiy2(velocity2)
-        self.__controller.set_veloctiy3(velocity3)
+        self.__controller.set_velocity1(velocity1)
+        self.__controller.set_velocity2(velocity2)
+        self.__controller.set_velocity3(velocity3)
 
         self.__controller.appliquer_disposition()
 
@@ -216,9 +214,9 @@ class MainWindow(QMainWindow):
         self.__controller.set_position_2((centre_x + rayon_externe, centre_y))
         self.__controller.set_position_3((centre_x, centre_y))
 
-        self.__controller.set_veloctiy1((0, v_centre - v_interne))
-        self.__controller.set_veloctiy2((0, v_systeme + v_externe))
-        self.__controller.set_veloctiy3((0, v_centre))
+        self.__controller.set_velocity1((0, v_centre - v_interne))
+        self.__controller.set_velocity2((0, v_systeme + v_externe))
+        self.__controller.set_velocity3((0, v_centre))
 
         self.__controller.appliquer_disposition()
 
@@ -248,29 +246,29 @@ class MainWindow(QMainWindow):
         self.__controller.set_position_2(random_pos_2)
         self.__controller.set_position_3(random_pos_3)
 
-        random_speed_1X = random.randint(0, 300)
-        random_speed_2X = random.randint(0, 300)
-        random_speed_3X = random.randint(0, 300)
+        random_speed_1x = random.randint(0, 300)
+        random_speed_2x = random.randint(0, 300)
+        random_speed_3x = random.randint(0, 300)
 
-        random_speed_1Y = random.randint(0, 300)
-        random_speed_2Y = random.randint(0, 300)
-        random_speed_3Y = random.randint(0, 300)
+        random_speed_1y = random.randint(0, 300)
+        random_speed_2y = random.randint(0, 300)
+        random_speed_3y = random.randint(0, 300)
 
-        random_sign_1X = random.randint(0, 1) * 2 - 1
-        random_sign_2X = random.randint(0, 1) * 2 - 1
-        random_sign_3X = random.randint(0, 1) * 2 - 1
+        random_sign_1x = random.randint(0, 1) * 2 - 1
+        random_sign_2x = random.randint(0, 1) * 2 - 1
+        random_sign_3x = random.randint(0, 1) * 2 - 1
 
-        random_sign_1Y = random.randint(0, 1) * 2 - 1
-        random_sign_2Y = random.randint(0, 1) * 2 - 1
-        random_sign_3Y = random.randint(0, 1) * 2 - 1
+        random_sign_1y = random.randint(0, 1) * 2 - 1
+        random_sign_2y = random.randint(0, 1) * 2 - 1
+        random_sign_3y = random.randint(0, 1) * 2 - 1
 
-        velocity_1 = (random_speed_1X * random_sign_1X, random_speed_1Y * random_sign_1Y)
-        velocity_2 = (random_speed_2X * random_sign_2X, random_speed_2Y * random_sign_2Y)
-        velocity_3 = (random_speed_3X * random_sign_3X, random_speed_3Y * random_sign_3Y)
+        velocity_1 = (random_speed_1x * random_sign_1x, random_speed_1y * random_sign_1y)
+        velocity_2 = (random_speed_2x * random_sign_2x, random_speed_2y * random_sign_2y)
+        velocity_3 = (random_speed_3x * random_sign_3x, random_speed_3y * random_sign_3y)
 
-        self.__controller.set_veloctiy1(velocity_1)
-        self.__controller.set_veloctiy2(velocity_2)
-        self.__controller.set_veloctiy3(velocity_3)
+        self.__controller.set_velocity1(velocity_1)
+        self.__controller.set_velocity2(velocity_2)
+        self.__controller.set_velocity3(velocity_3)
 
         self.__controller.appliquer_disposition()
 

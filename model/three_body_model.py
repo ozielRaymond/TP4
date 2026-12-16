@@ -1,7 +1,5 @@
 from PyQt6.QtCore import QObject
 
-CONSTANTE_GRAVITATIONNELLE = 6.6743 * 10 ** -11
-
 
 class ThreeBodyModel(QObject):
 

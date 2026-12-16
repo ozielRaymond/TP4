@@ -36,9 +36,9 @@ class ThreeBodyCanvas(QWidget):
         # Utilisation de l'IA pour le calcul des positions et des vitesses initiales pour avoir la figure 8 (orbite de Moore–Chenciner–Montgomery)
         G = 2000000
         m = 5
-        L = 200
+        l = 200
 
-        v = math.sqrt(G * m / L)
+        v = math.sqrt(G * m / l)
 
         x, y = 0.97000436, 0.24308753
         vx3, vy3 = -0.93240737, -0.86473146
@@ -52,8 +52,8 @@ class ThreeBodyCanvas(QWidget):
         self.velocity2 = v * vx12, v * vy12
         self.velocity3 = v * vx3, v * vy3
 
-        self.positon1 = 500 - L * x, 200 + L * y
-        self.positon2 = 500 + L * x, 200 - L * y
+        self.positon1 = 500 - l * x, 200 + l * y
+        self.positon2 = 500 + l * x, 200 - l * y
         self.positon3 = 500, 200
 
         self.position_initiale1 = self.positon1
@@ -148,9 +148,9 @@ class ThreeBodyCanvas(QWidget):
         # Utilisation de l'IA pour le calcul des positions et des vitesses initiales pour avoir la figure 8 (orbite de Moore–Chenciner–Montgomery)
         G = 2000000
         m = self.mass1  # les trois masses doivent être égales
-        L = 200
+        l = 200
 
-        v = math.sqrt(G * m / L)
+        v = math.sqrt(G * m / l)
 
         x, y = 0.97000436, 0.24308753
         vx3, vy3 = -0.93240737, -0.86473146
@@ -158,12 +158,12 @@ class ThreeBodyCanvas(QWidget):
 
         # --- BOULE 1 -----------------------------------------------
         self.ball1_radius = 20
-        # L'objet physique de la balle est créé avec un corps dynamique et une forme circulaire
+        # l'objet physique de la balle est créé avec un corps dynamique et une forme circulaire
         self.ball1_body = pymunk.Body(self.mass1, pymunk.moment_for_circle(self.mass1, 0, self.ball1_radius))
         self.ball1_body.position = self.positon1
         self.ball1_body.velocity = self.velocity1
 
-        # L'objet forme de la balle est créé avec un cercle et associé au corps dynamique
+        # l'objet forme de la balle est créé avec un cercle et associé au corps dynamique
         ball_shape = pymunk.Circle(self.ball1_body, self.ball1_radius)
         ball_shape.filter = pymunk.ShapeFilter(group=1)
 
@@ -183,12 +183,12 @@ class ThreeBodyCanvas(QWidget):
 
         # --- BOULE 3 -----------------------------------------------
         self.ball3_radius = 20
-        # L'objet physique de la balle est créé avec un corps dynamique et une forme circulaire
+        # l'objet physique de la balle est créé avec un corps dynamique et une forme circulaire
         self.ball3_body = pymunk.Body(self.mass3, pymunk.moment_for_circle(self.mass3, 0, self.ball3_radius))
         self.ball3_body.position = self.positon3
         self.ball3_body.velocity = self.velocity3
 
-        # L'objet forme de la balle est créé avec un cercle et associé au corps dynamique
+        # l'objet forme de la balle est créé avec un cercle et associé au corps dynamique
         ball3_shape = pymunk.Circle(self.ball3_body, self.ball3_radius)
         ball3_shape.filter = pymunk.ShapeFilter(group=1)
 
