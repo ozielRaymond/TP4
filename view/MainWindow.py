@@ -58,9 +58,9 @@ class MainWindow(QMainWindow):
 
         self.combo_suivi.addItems([
             "Aucune caméra",
-            "Suivre la boule rouge",
-            "Suivre la boule bleu",
-            "Suivre la boule jaune"
+            "Suivre le corp rouge",
+            "Suivre le corp bleu",
+            "Suivre le corp jaune"
         ])
 
         self.centralLayout.insertWidget(
