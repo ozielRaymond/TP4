@@ -434,11 +434,11 @@ class ThreeBodyCanvas(QWidget):
         painter.drawEllipse(center3, rayon_visuel3, rayon_visuel3)
 
     def update_graphs(self):
-        position1 = self.ball1_body.position
-        position2 = self.ball2_body.position
-        position3 = self.ball3_body.position
+        ec1 = 0.5 * self.ball1_body.mass * (self.ball1_body.velocity.x ** 2 + self.ball1_body.velocity.y ** 2)
+        ec2 = 0.5 * self.ball2_body.mass * (self.ball2_body.velocity.x ** 2 + self.ball2_body.velocity.y ** 2)
+        ec3 = 0.5 * self.ball3_body.mass * (self.ball3_body.velocity.x ** 2 + self.ball3_body.velocity.y ** 2)
 
-        self.__controller.modify_graph(position1, position2, position3)
+        self.__controller.modify_graph(ec1, ec2, ec3)
 
     def force(self):
         pos1 = self.ball1_body.position

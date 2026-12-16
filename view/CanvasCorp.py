@@ -1,5 +1,3 @@
-import math
-
 from PyQt6.QtCore import QPointF
 from PyQt6.QtGui import QPaintEvent, QPainter, QColor
 from PyQt6.QtWidgets import QWidget
@@ -17,9 +15,8 @@ class CanvasCorp(QWidget):
         self.sets_cords.clear()
         self.update()
 
-    def plot(self, pos: tuple):
-        x, y = pos
-        self.sets_cords.append(math.sqrt(x ** 2 + y ** 2))
+    def plot(self, valeur: float):
+        self.sets_cords.append(valeur)
         self.sets_cords = self.sets_cords[-200:]
         self.update()
 
@@ -29,7 +26,7 @@ class CanvasCorp(QWidget):
         painter = QPainter(self)
 
         # Suggestion de l'IA : Utiliser QPainter.RenderHint.Antialiasing pour lisser le graphique
-        # TODO Ajouter un commentaire de compréhension pour montrer qu'on comprend
+        # Fonctionne en ajustant les couleur les des pixels sur les contours
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
 
         w = self.width()
@@ -39,7 +36,7 @@ class CanvasCorp(QWidget):
         painter.setPen(QColor("Black"))
         painter.drawLine(35, 0, 35, h)
         painter.drawLine(0, h - marge, w, h - marge)
-        painter.drawText(QPointF(50, 10), "Distance de l'origine")
+        painter.drawText(QPointF(50, 10), "Énergie cinétique")
 
         painter.drawLine(35, 0, 30, 8)
         painter.drawLine(35, 0, 40, 8)
@@ -49,7 +46,7 @@ class CanvasCorp(QWidget):
 
         painter.drawText(QPointF(w - marge * 5, h - marge * 2), "Temps")
 
-        valeur_max = max(1100, max(self.sets_cords, default=0) * 1.1)
+        valeur_max = max(max(self.sets_cords, default=0) * 1.1, 1)
         intervalle_point_x = (w - 35) / 200
 
         point_x = 35
@@ -59,8 +56,6 @@ class CanvasCorp(QWidget):
         for valeur in self.sets_cords:
             point_y = (h - marge) - (valeur / valeur_max) * (h - 2 * marge)
 
-            # Suggestion de l'IA : Utiliser un QPointF pour stocker les cordonnés de facon propre et compatible avec QT
-            # TODO Ajouter un commentaire de compréhension pour montrer qu'on comprend
             point = QPointF(point_x, point_y)
 
             if precedente is not None:

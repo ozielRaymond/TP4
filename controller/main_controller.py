@@ -105,7 +105,7 @@ class MainController:
         self.__view.pauseButton.setEnabled(False)
         self.__view.resumeButton.setEnabled(False)
 
-    def modify_graph(self, pos1, pos2, pos3):
-        self.__view.canvas_corp1.plot(pos1)
-        self.__view.canvas_corp2.plot(pos2)
-        self.__view.canvas_corp3.plot(pos3)
+    def modify_graph(self, ec1, ec2, ec3):
+        self.__view.canvas_corp1.plot(ec1)
+        self.__view.canvas_corp2.plot(ec2)
+        self.__view.canvas_corp3.plot(ec3)

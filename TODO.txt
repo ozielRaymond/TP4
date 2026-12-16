@@ -1,3 +1,2 @@
-1 - Modifier les graphiques pour afficher l'énergie cinétique (Si possible)
-2 - Mettre la simulation dans le modele
-3 - Ajustement des gestionnaires d'accès, clean up du code et correction des conventions de nommage
+1 - Mettre la simulation dans le modele + autres modifications relatives au MVC
+2 - Ajustement des gestionnaires d'accès, clean up du code et correction des conventions de nommage
