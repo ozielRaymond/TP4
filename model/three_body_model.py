@@ -1,11 +1,9 @@
-from PyQt6.QtCore import pyqtSignal, QObject
+from PyQt6.QtCore import QObject
 
 CONSTANTE_GRAVITATIONNELLE = 6.6743 * 10 ** -11
 
 
 class ThreeBodyModel(QObject):
-
-    bodiesChanged = pyqtSignal()
 
     def __init__(self):
         super().__init__()
@@ -21,7 +19,6 @@ class ThreeBodyModel(QObject):
 
         force_resultat3 = self.G * ball2_body.mass * ball3_body.mass / (distance3 ** 2)
         force3 = direction3.normalized() * force_resultat3
-
 
         point1 = (pos1.x, pos1.y)
         point2 = (pos2.x, pos2.y)

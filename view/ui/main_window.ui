@@ -149,10 +149,10 @@
       <string>Disposition des corps</string>
      </property>
      <addaction name="actionAl_atoire"/>
-     <addaction name="actionorbite_de_Moore_Chenciner_Montgomery_Demo"/>
-     <addaction name="actionDeux_planetes_orbite"/>
-     <addaction name="actionChoisir_Positions"/>
-     <addaction name="actionTriangle_de_lagrange"/>
+    <addaction name="actionChoisir_Positions"/>
+    <addaction name="actionorbite_de_Moore_Chenciner_Montgomery_Demo"/>
+    <addaction name="actionDeux_planetes_orbite"/>
+    <addaction name="actionTriangle_de_lagrange"/>
     </widget>
     <addaction name="actionModifier_les_param_de_simul"/>
     <addaction name="menuDisposition_des_corps"/>
@@ -178,7 +178,7 @@
     <bool>true</bool>
    </property>
    <property name="text">
-    <string>orbite de Moore–Chenciner–Montgomery (Demo)</string>
+    <string>Orbite de Moore–Chenciner–Montgomery</string>
    </property>
   </action>
   <action name="actionDeux_planetes_orbite">
@@ -194,7 +194,7 @@
     <bool>true</bool>
    </property>
    <property name="text">
-    <string>Choisir Positions</string>
+    <string>Disposition personalisé (Hold-and-drag)</string>
    </property>
   </action>
   <action name="actionTriangle_de_lagrange">

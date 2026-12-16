@@ -26,7 +26,7 @@ class CanvasCorp(QWidget):
         painter = QPainter(self)
 
         # Suggestion de l'IA : Utiliser QPainter.RenderHint.Antialiasing pour lisser le graphique
-        # Fonctionne en ajustant les couleur les des pixels sur les contours
+        # Fonctionne en ajustant les couleurs des pixels sur les contours
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
 
         w = self.width()

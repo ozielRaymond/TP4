@@ -1,2 +1,3 @@
 1 - Mettre la simulation dans le modele + autres modifications relatives au MVC
 2 - Ajustement des gestionnaires d'accès, clean up du code et correction des conventions de nommage
+3 - Corrections des erreurs de français
