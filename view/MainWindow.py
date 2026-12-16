@@ -36,6 +36,7 @@ class MainWindow(QMainWindow):
     actionorbite_de_Moore_Chenciner_Montgomery_Demo: QAction
     actionChoisir_Positions: QAction
     actionDeux_planetes_orbite: QAction
+    actionTriangle_de_lagrange : QAction
 
 
     def __init__(self):
@@ -51,6 +52,7 @@ class MainWindow(QMainWindow):
         )
         self.groupe_disposition.addAction(self.actionDeux_planetes_orbite)
         self.groupe_disposition.addAction(self.actionChoisir_Positions)
+        self.groupe_disposition.addAction(self.actionTriangle_de_lagrange)
 
 
         # Une seule option peut être cochée à la fois
@@ -105,6 +107,7 @@ class MainWindow(QMainWindow):
         self.actionDeux_planetes_orbite.triggered.connect(self.deux_planetes_orbite)
         self.actionChoisir_Positions.triggered.connect(self.position_choisis)
         self.groupe_disposition.triggered.connect(self.changer_mode_disposition)
+        self.actionTriangle_de_lagrange.triggered.connect(self.triangle_lagrange)
 
     def changer_mode_disposition(self, action):
 
@@ -113,6 +116,42 @@ class MainWindow(QMainWindow):
 
         else:
             self.simulation.set_deplacement_autorise(False)
+
+    def triangle_lagrange(self):
+        G = 2000000
+        m = 5
+        L = 200
+        centre_x = 500
+        centre_y = 200
+
+        self.__controller.set_gravitation(G)
+        self.__controller.set_mass1(m)
+        self.__controller.set_mass2(m)
+        self.__controller.set_mass3(m)
+
+        # Rayon du cercle passant par les sommets du triangle
+        R = L / math.sqrt(3)
+
+        # Vitesse d'une masse sur son orbite circulaire
+        v = math.sqrt(G * m / L)
+        vx = v * math.sqrt(3) / 2
+        vy = v / 2
+
+        # Positions des trois sommets
+        position1 = (centre_x + R, centre_y)
+        position2 = (centre_x - R / 2, centre_y + L / 2)
+        position3 = (centre_x - R / 2, centre_y - L / 2)
+
+        self.__controller.set_position_1(position1)
+        self.__controller.set_position_2(position2)
+        self.__controller.set_position_3(position3)
+
+        # Vitesses tangentielles pour une rotation antihoraire
+        self.__controller.set_veloctiy1((0, v))
+        self.__controller.set_veloctiy2((-vx, -vy))
+        self.__controller.set_veloctiy3((vx, -vy))
+
+        self.__controller.appliquer_disposition()
 
     def position_choisis(self):
         gravity_factor = 1000000
