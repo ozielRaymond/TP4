@@ -113,6 +113,7 @@ class MainWindow(QMainWindow):
         else:
             self.simulation.set_deplacement_autorise(False)
 
+    # Utilisation de l'IA pour le calcul des positions et des vitesses initiales pour obtenir le triangle de lagrange
     def triangle_lagrange(self):
         G = 2000000
         m = 5
@@ -149,6 +150,7 @@ class MainWindow(QMainWindow):
 
         self.__controller.appliquer_disposition()
 
+    # Utilisation de l'IA pour le calcul des positions et des vitesses initiales pour obtenir l'orbite de Moore–Chenciner–Montgomery
     def orbite_demo(self):
         G = 2000000
         m = 5  # les trois masses doivent être égales

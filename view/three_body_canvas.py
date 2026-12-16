@@ -7,13 +7,11 @@ from PyQt6.QtGui import QPainter
 from PyQt6.QtCore import QTimer, Qt, QPointF
 import math
 
-
 if TYPE_CHECKING:
     from controller.main_controller import MainController  # uniquement pour
 
 
 class ThreeBodyCanvas(QWidget):
-
 
     def __init__(self):
         self.__decalage_souris = None
@@ -147,41 +145,6 @@ class ThreeBodyCanvas(QWidget):
         self.space.iterations = 30
         self.space.collision_slop = 0.1
 
-        ## --- SOL -------------------------------------------------
-        ## Segment statique de (0, 50) à (600, 50)
-        #ground_y = 5
-#
-        ## le static_body évite de créer un corps dynamique pour le sol, il est fixe
-        #ground_shape = pymunk.Segment(
-        #    self.space.static_body, (0, ground_y), (self.W, ground_y), 2)
-#
-        ## ground_shape.elasticity = 0.8
-        ## ground_shape.friction = 0.8
-        #self.space.add(ground_shape)
-#
-        ## mur
-        #mur_droite = 995
-        #mur_gauche = 5
-#
-        #mur_droite_shape = pymunk.Segment(self.space.static_body, (mur_droite, 5), (mur_droite, 1000), 2)
-        ## mur_droite_shape.elasticity = 0.8
-        ## mur_droite_shape.friction = 0.8
-        #self.space.add(mur_droite_shape)
-#
-        #mur_gauche_shape = pymunk.Segment(self.space.static_body, (mur_gauche, 5), (mur_gauche, 1000), 2)
-        ## mur_gauche_shape.elasticity = 0.8
-        ## mur_gauche_shape.friction = 0.8
-        #self.space.add(mur_gauche_shape)
-
-        # plafond
-
-        #plafond_y = 400
-
-        #plafond_shape = pymunk.Segment(self.space.static_body, (0, plafond_y), (self.W, plafond_y), 2)
-        # plafond_shape.elasticity = 0.8
-        # plafond_shape.friction = 0.8
-        #self.space.add(plafond_shape)
-
         # Utilisation de l'IA pour le calcul des positions et des vitesses initiales pour avoir la figure 8 (orbite de Moore–Chenciner–Montgomery)
         G = 2000000
         m = self.mass1  # les trois masses doivent être égales
@@ -203,9 +166,6 @@ class ThreeBodyCanvas(QWidget):
         # L'objet forme de la balle est créé avec un cercle et associé au corps dynamique
         ball_shape = pymunk.Circle(self.ball1_body, self.ball1_radius)
         ball_shape.filter = pymunk.ShapeFilter(group=1)
-        # ball_shape.elasticity = 1.05
-        # ball_shape.friction = 1
-        # self.ball1_body.apply_impulse_at_local_point((-1000, -100), (0, -15))
 
         self.space.add(self.ball1_body, ball_shape)
 
@@ -218,9 +178,6 @@ class ThreeBodyCanvas(QWidget):
 
         ball2_shape = pymunk.Circle(self.ball2_body, self.ball2_radius)
         ball2_shape.filter = pymunk.ShapeFilter(group=1)
-        # ball2_shape.elasticity = 1.05
-        # ball2_shape.friction = 1
-        # self.ball2_body.apply_impulse_at_local_point((-1000, -100), (0, -15))
 
         self.space.add(self.ball2_body, ball2_shape)
 
@@ -234,9 +191,6 @@ class ThreeBodyCanvas(QWidget):
         # L'objet forme de la balle est créé avec un cercle et associé au corps dynamique
         ball3_shape = pymunk.Circle(self.ball3_body, self.ball3_radius)
         ball3_shape.filter = pymunk.ShapeFilter(group=1)
-        # ball3_shape.elasticity = 1.05
-        # ball3_shape.friction = 1
-        # self.ball3_body.apply_impulse_at_local_point((-1000, -100), (0, -15))
 
         self.space.add(self.ball3_body, ball3_shape)
 
@@ -327,8 +281,6 @@ class ThreeBodyCanvas(QWidget):
                 self.__decalage_souris = None
 
                 self.update()
-                
-                
 
     def scale_coordonee(self, event):
         x_souris = event.position().x()
@@ -339,7 +291,6 @@ class ThreeBodyCanvas(QWidget):
         y = self.H / 2 - (y_souris - self.H / 2) / self.scale
 
         return x, y
-
 
     def update_simulation(self):
         dt = 1 / 6000
@@ -365,7 +316,7 @@ class ThreeBodyCanvas(QWidget):
             return
 
         painter = QPainter(self)
-        #fond noir
+        # fond noir
         painter.fillRect(self.rect(), Qt.GlobalColor.black)
 
         camera_x = self.W / 2
@@ -386,7 +337,6 @@ class ThreeBodyCanvas(QWidget):
             camera_y = boule_suivie.position.y
 
         # Repère pymunk : origine en bas à gauche, Y vers le haut
-
         painter.translate(self.W / 2, self.H / 2)
         painter.scale(self.scale, -self.scale)
         painter.translate(-camera_x, -camera_y)
@@ -410,7 +360,6 @@ class ThreeBodyCanvas(QWidget):
         painter.setPen(Qt.GlobalColor.black)
 
         # --- Dessine la balle ---
-
         center = QPointF(self.ball1_body.position.x, self.ball1_body.position.y)
 
         rayon_visuel1 = self.ball1_radius * self.scale
@@ -453,6 +402,8 @@ class ThreeBodyCanvas(QWidget):
         distance2 = direction2.length
         distance3 = direction3.length
 
-        self.__controller.appliquer_force(self.ball1_body, self.ball2_body, self.ball3_body, pos1, pos2, pos3,
-                                          distance1, distance2, distance3, direction1, direction2,
-                                          direction3)
+        self.__controller.appliquer_force(
+            self.ball1_body, self.ball2_body, self.ball3_body, pos1, pos2, pos3,
+            distance1, distance2, distance3, direction1, direction2,
+            direction3
+        )

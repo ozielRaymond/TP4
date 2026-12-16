@@ -10,7 +10,8 @@ class ThreeBodyModel(QObject):
 
         self.G = 2000000
 
-    def appliquer_force(self, ball1_body, ball2_body, ball3_body, pos1, pos2, pos3, distance1, distance2, distance3, direction1, direction2, direction3):
+    def appliquer_force(self, ball1_body, ball2_body, ball3_body, pos1, pos2, pos3, distance1, distance2, distance3,
+                        direction1, direction2, direction3):
         force_resultat1 = self.G * ball1_body.mass * ball2_body.mass / (distance1 ** 2)
         force1 = direction1.normalized() * force_resultat1
 
@@ -33,5 +34,3 @@ class ThreeBodyModel(QObject):
 
         ball2_body.apply_force_at_world_point(force3, point2)
         ball3_body.apply_force_at_world_point(-force3, point3)
-
-

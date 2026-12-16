@@ -48,8 +48,10 @@ class MainController:
     def set_gravitation(self, gravitation):
         self.__model.G = gravitation
 
-    def appliquer_force(self, ball1_body, ball2_body, ball3_body, pos1, pos2, pos3, distance1, distance2, distance3, direction1, direction2, direction3):
-        self.__model.appliquer_force(ball1_body, ball2_body, ball3_body, pos1, pos2, pos3, distance1, distance2, distance3, direction1, direction2, direction3)
+    def appliquer_force(self, ball1_body, ball2_body, ball3_body, pos1, pos2, pos3, distance1, distance2, distance3,
+                        direction1, direction2, direction3):
+        self.__model.appliquer_force(ball1_body, ball2_body, ball3_body, pos1, pos2, pos3, distance1, distance2,
+                                     distance3, direction1, direction2, direction3)
 
     def get_mass1(self):
         return self.__canvas.mass1
@@ -84,7 +86,6 @@ class MainController:
         self.__view.clearButton.setEnabled(True)
         self.__view.resumeButton.setEnabled(False)
         self.__view.menuOptions.setEnabled(False)
-
 
     def pause_simulation(self):
         self.__canvas.pause_simulation()
