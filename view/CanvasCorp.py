@@ -13,6 +13,10 @@ class CanvasCorp(QWidget):
         self.ball_color = ball_color
         self.sets_cords = list()
 
+    def clear(self):
+        self.sets_cords.clear()
+        self.update()
+
     def plot(self, pos: tuple):
         x, y = pos
         self.sets_cords.append(math.sqrt(x ** 2 + y ** 2))
@@ -45,7 +49,7 @@ class CanvasCorp(QWidget):
 
         painter.drawText(QPointF(w - marge * 5, h - marge * 2), "Temps")
 
-        valeur_max = 1100
+        valeur_max = max(1100, max(self.sets_cords, default=0) * 1.1)
         intervalle_point_x = (w - 35) / 200
 
         point_x = 35

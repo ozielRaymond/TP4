@@ -22,8 +22,9 @@ class ThreeBodyCanvas(QWidget):
         self.__simulation_prete = False
         self.__deplacement_autorise = True
         self.__vitesse_avant_deplacement = None
+        self.__vitesse_angulaire_avant_deplacement = None
         self.scale = 0.6
-        self.__boule_a_suivre = None
+        self.__boule_a_suivre = 0
         super().__init__()
         if TYPE_CHECKING:
             self.__controller: MainController | None
@@ -68,19 +69,7 @@ class ThreeBodyCanvas(QWidget):
         self.trace_boule3 = []
 
     def suivre_boule(self, numero):
-
-        if numero == 1:
-            self.__boule_a_suivre = self.ball1_body
-
-        elif numero == 2:
-            self.__boule_a_suivre = self.ball2_body
-
-        elif numero == 3:
-            self.__boule_a_suivre = self.ball3_body
-
-        else:
-            self.__boule_a_suivre = None
-
+        self.__boule_a_suivre = numero
         self.update()
 
     def set_deplacement_autorise(self, autorise):
@@ -280,7 +269,8 @@ class ThreeBodyCanvas(QWidget):
                         boule.position.y - y
                     )
 
-                    self.__vitesse_avant_deplacement = boule.velocity
+                    self.__vitesse_avant_deplacement = (boule.velocity.x, boule.velocity.y)
+                    self.__vitesse_angulaire_avant_deplacement = boule.angular_velocity
 
                     # Empêche la boule de continuer à bouger
                     boule.velocity = (0, 0)
@@ -321,6 +311,16 @@ class ThreeBodyCanvas(QWidget):
                 self.positon1 = tuple(self.ball1_body.position)
                 self.positon2 = tuple(self.ball2_body.position)
                 self.positon3 = tuple(self.ball3_body.position)
+
+                self.position_initiale1 = self.positon1
+                self.position_initiale2 = self.positon2
+                self.position_initiale3 = self.positon3
+
+                if self.__vitesse_avant_deplacement is not None:
+                    self.__corps_selectionne.velocity = self.__vitesse_avant_deplacement
+                    self.__corps_selectionne.angular_velocity = self.__vitesse_angulaire_avant_deplacement
+                    self.__vitesse_avant_deplacement = None
+                    self.__vitesse_angulaire_avant_deplacement = None
 
                 self.__corps_selectionne = None
 
@@ -372,9 +372,18 @@ class ThreeBodyCanvas(QWidget):
         camera_y = self.H / 2
 
         # Si une boule est suivie, déplacer la caméra vers elle
-        if self.__boule_a_suivre is not None:
-            camera_x = self.__boule_a_suivre.position.x
-            camera_y = self.__boule_a_suivre.position.y
+        boule_suivie = None
+
+        if self.__boule_a_suivre == 1:
+            boule_suivie = self.ball1_body
+        elif self.__boule_a_suivre == 2:
+            boule_suivie = self.ball2_body
+        elif self.__boule_a_suivre == 3:
+            boule_suivie = self.ball3_body
+
+        if boule_suivie is not None:
+            camera_x = boule_suivie.position.x
+            camera_y = boule_suivie.position.y
 
         # Repère pymunk : origine en bas à gauche, Y vers le haut
 

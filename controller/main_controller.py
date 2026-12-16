@@ -38,6 +38,9 @@ class MainController:
 
     def appliquer_disposition(self):
         self.__canvas.appliquer_disposition()
+        self.__view.canvas_corp1.clear()
+        self.__view.canvas_corp2.clear()
+        self.__view.canvas_corp3.clear()
 
     def get_gravitation(self):
         return self.__model.G
@@ -95,6 +98,9 @@ class MainController:
 
     def clear_simulation(self):
         self.__canvas.clear_simulation()
+        self.__view.canvas_corp1.clear()
+        self.__view.canvas_corp2.clear()
+        self.__view.canvas_corp3.clear()
         self.__view.menuOptions.setEnabled(True)
         self.__view.pauseButton.setEnabled(False)
         self.__view.resumeButton.setEnabled(False)

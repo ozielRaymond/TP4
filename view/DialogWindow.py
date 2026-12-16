@@ -37,13 +37,13 @@ class DialogWindow(QDialog):
         self.__controller.set_mass2(self.doubleSpinBoxCorp2.value())
         self.__controller.set_mass3(self.doubleSpinBoxCorp3.value())
 
-        velocity1 = self.doubleSpinBox1X.value(), self.doubleSpinBox1Y.value()
+        velocity1 = (self.valeur_champ(self.doubleSpinBox1X, self._vitesses_origine[0][0]),self.valeur_champ(self.doubleSpinBox1Y, self._vitesses_origine[0][1]))
         self.__controller.set_veloctiy1(velocity1)
 
-        velocity2 = self.doubleSpinBox2X.value(), self.doubleSpinBox2Y.value()
+        velocity2 = (self.valeur_champ(self.doubleSpinBox2X, self._vitesses_origine[1][0]),self.valeur_champ(self.doubleSpinBox2Y, self._vitesses_origine[1][1]))
         self.__controller.set_veloctiy2(velocity2)
 
-        velocity3 = self.doubleSpinBox3X.value(), self.doubleSpinBox3Y.value()
+        velocity3 = (self.valeur_champ(self.doubleSpinBox3X, self._vitesses_origine[2][0]),self.valeur_champ(self.doubleSpinBox3Y, self._vitesses_origine[2][1]))
         self.__controller.set_veloctiy3(velocity3)
 
         self.__controller.set_gravitation(self.doubleSpinBoxConstanteGravitationnelle.value()*self.gravity_factor)
@@ -52,6 +52,11 @@ class DialogWindow(QDialog):
 
     def set_controller(self, controller):
         self.__controller = controller
+
+    def valeur_champ(self, spinbox, valeur_origine):
+        if spinbox.value() == round(valeur_origine, spinbox.decimals()):
+            return valeur_origine
+        return spinbox.value()
 
     def init_valeurs(self):
         self.doubleSpinBoxCorp1.setDecimals(2)
@@ -94,6 +99,8 @@ class DialogWindow(QDialog):
         velocity2 = self.__controller.get_velocity2()
         velocity3 = self.__controller.get_velocity3()
 
+        self._vitesses_origine = ((velocity1[0], velocity1[1]),(velocity2[0], velocity2[1]),(velocity3[0], velocity3[1]),)
+
         self.doubleSpinBox1X.setValue(velocity1[0])
         self.doubleSpinBox2X.setValue(velocity2[0])
         self.doubleSpinBox3X.setValue(velocity3[0])
@@ -104,10 +111,6 @@ class DialogWindow(QDialog):
 
         self.doubleSpinBoxConstanteGravitationnelle.setRange(1, 10)
         self.doubleSpinBoxConstanteGravitationnelle.setValue(int(self.__controller.get_gravitation()/self.gravity_factor))
-
-        self.doubleSpinBoxCorp1.setRange(0, 10)
-        self.doubleSpinBoxCorp2.setRange(0, 10)
-        self.doubleSpinBoxCorp3.setRange(0, 10)
 
         self.doubleSpinBoxCorp1.setValue(self.__controller.get_mass1())
         self.doubleSpinBoxCorp2.setValue(self.__controller.get_mass2())

@@ -36,7 +36,7 @@ class MainWindow(QMainWindow):
     actionorbite_de_Moore_Chenciner_Montgomery_Demo: QAction
     actionChoisir_Positions: QAction
     actionDeux_planetes_orbite: QAction
-    actionTriangle_de_lagrange : QAction
+    actionTriangle_de_lagrange: QAction
 
     def __init__(self):
         super().__init__()
@@ -90,8 +90,8 @@ class MainWindow(QMainWindow):
         if TYPE_CHECKING:
             self.__controller: MainController | None = None
 
-        self.actionChoisir_Positions.setChecked(True)
-        self.simulation.set_deplacement_autorise(True)
+        self.actionorbite_de_Moore_Chenciner_Montgomery_Demo.setChecked(True)
+        self.simulation.set_deplacement_autorise(False)
 
         self.startButton.setEnabled(True)
         self.clearButton.setEnabled(False)
@@ -230,11 +230,17 @@ class MainWindow(QMainWindow):
         self.__controller.set_mass2(random.randint(1, 10))
         self.__controller.set_mass3(random.randint(1, 10))
 
-        # TODO Fixe les positions
+        random_pos_1 = (random.randint(100, 900), random.randint(80, 320))
 
-        random_pos_1 = random.randint(100, 900), random.randint(80, 320)
-        random_pos_2 = random.randint(100, 900), random.randint(80, 320)
-        random_pos_3 = random.randint(100, 900), random.randint(80, 320)
+        while True:
+            random_pos_2 = (random.randint(100, 900), random.randint(80, 320))
+            if math.dist(random_pos_1, random_pos_2) >= 100:
+                break
+
+        while True:
+            random_pos_3 = (random.randint(100, 900), random.randint(80, 320))
+            if math.dist(random_pos_3, random_pos_1) >= 100 and math.dist(random_pos_3, random_pos_2) >= 100:
+                break
 
         self.__controller.set_position_1(random_pos_1)
         self.__controller.set_position_2(random_pos_2)
@@ -256,12 +262,9 @@ class MainWindow(QMainWindow):
         random_sign_2Y = random.randint(0, 1) * 2 - 1
         random_sign_3Y = random.randint(0, 1) * 2 - 1
 
-
-        # TODO Modifier les signes et normes
-        # Utilisation de l'IA pour le calcul d'un range de vitesse raisonable
-        velocity_1 = (random_speed_1X*random_sign_1X, random_speed_1Y*random_sign_1Y)
-        velocity_2 = (random_speed_2X*random_sign_2X, random_speed_2Y*random_sign_2Y)
-        velocity_3 = (random_speed_3X*random_sign_3X, random_speed_3Y*random_sign_3Y)
+        velocity_1 = (random_speed_1X * random_sign_1X, random_speed_1Y * random_sign_1Y)
+        velocity_2 = (random_speed_2X * random_sign_2X, random_speed_2Y * random_sign_2Y)
+        velocity_3 = (random_speed_3X * random_sign_3X, random_speed_3Y * random_sign_3Y)
 
         self.__controller.set_veloctiy1(velocity_1)
         self.__controller.set_veloctiy2(velocity_2)
